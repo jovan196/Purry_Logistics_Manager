@@ -1,15 +1,16 @@
 package com.labpro.auth;
 
-public class Courier implements User {
+public class UserCourier implements User {
     private String name;
 
-    public Courier(String name) {
+    public UserCourier(String name) {
         if (name == null || name.length() < 3) {
             throw new IllegalArgumentException("Nama kurir minimal 3 karakter");
         }
         this.name = name;
     }
 
+    // AUTHENTICATION PURPOSES
     @Override
     public String getUsername() {
         return name;
