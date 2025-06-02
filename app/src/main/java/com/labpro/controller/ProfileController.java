@@ -1,81 +1,67 @@
-//package com.labpro.controller;
-//
-//import com.labpro.auth.*;
-//import com.labpro.courier.Courier;
-//import com.labpro.datastore.*;
-//import com.labpro.repository.CourierRepository;
-//import javafx.fxml.FXML;
-//import javafx.scene.control.*;
-//import javafx.scene.layout.VBox;
-//
-//public class ProfileController {
-//
-//    @FXML private Label nameLabel;
-//    @FXML private VBox adminSection;
-//    @FXML private TextField newCourierNameField;
-//    @FXML private TextField loginCourierField;
-//    @FXML private Label errorLabel;
-//
-//    private final CourierRepository courierRepo;
-//
-//    public ProfileController(CourierRepository courierRepo) {
-//        DataStoreAdapter dataStore = new JSONDataStoreAdapter();
-//        this.courierRepo = new CourierRepository(
-//                dataStore,
-//                "data/courier.json",
-//                Courier[].class
-//        );
-//    }
-//
-//    @FXML
-//    public void initialize() {
-//        User currentUser = SessionManager.getCurrentUser();
-//        nameLabel.setText("Nama: " + currentUser.getUsername());
-//
-//        // Hanya tampilkan admin section jika role-nya ADMIN
-//        adminSection.setVisible(SessionManager.isAdmin());
-//    }
-//
-//    @FXML
-//    private void handleLogout() {
-//        SessionManager.logout();
-//        SceneController.switchTo("/view/LoginView.fxml");
-//    }
-//
-////    @FXML
-////    private void handleCreateCourier() {
-////        String name = newCourierNameField.getText().trim();
-////        if (name.length() < 3) {
-////            errorLabel.setText("Nama kurir harus minimal 3 karakter");
-////            return;
-////        }
-////        if (courierRepo.findByName(name) != null) {
-////            errorLabel.setText("Kurir dengan nama ini sudah ada");
-////            return;
-////        }
-////        courierRepo.addCourier(new Courier(name));
-////        errorLabel.setText("Kurir berhasil dibuat");
-////    }
-//
-//    @FXML
-//    private void handleLoginAsCourier() {
-//        String name = loginCourierField.getText().trim();
-//        Courier courier = courierRepo.findByName(name);
-//        if (courier != null) {
-//            SessionManager.login((User) courier);
-//            SceneController.switchTo("/view/CourierDashboard.fxml");
-//        } else {
-//            errorLabel.setText("Kurir tidak ditemukan");
-//        }
-//    }
-//
-//    @FXML
-//    private void handleGoToDashboard() {
-//        if (SessionManager.isAdmin()) {
-//            SceneController.switchTo("/view/AdminDashboard.fxml");
-//        } else {
-//            SceneController.switchTo("/view/CourierDashboard.fxml");
-//        }
-//
-//    }
-//}
+package com.labpro.controller;
+
+import com.labpro.auth.SessionManager;
+import com.labpro.datastore.JSONDataStoreAdapter;
+import com.labpro.courier.Courier;
+import com.labpro.repository.CourierRepository;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+
+public class ProfileController {
+
+    @FXML
+    private Label nameLabel;
+
+    @FXML
+    private Label genderLabel;
+
+    @FXML
+    private Label birthDateLabel;
+
+    private CourierRepository courierRepository;
+
+    public ProfileController() {
+        this.courierRepository = new CourierRepository("data/courier.json", new JSONDataStoreAdapter());
+    }
+
+    public void loadProfile(String name) {
+        Courier courier = courierRepository.findByName(name);
+        if (courier != null) {
+            nameLabel.setText(courier.getName());
+            genderLabel.setText(courier.getGender().name());
+            birthDateLabel.setText(courier.getBirthDate().toString());
+        } else {
+            showAlert("Kurir tidak ditemukan.");
+        }
+    }
+
+    private void showAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Profile");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    @FXML
+    private void handleGoToDashboard() {
+        if (SessionManager.isAdmin()) {
+            SceneController.switchTo("/view/AdminDashboard.fxml");
+        } else {
+            SceneController.switchTo("/view/CourierDashboard.fxml");
+        }
+
+    }
+
+    @FXML
+    private void handleLogout() {
+        SessionManager.logout();
+        SceneController.switchTo("/view/LoginView.fxml");
+    }
+}
