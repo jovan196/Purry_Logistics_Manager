@@ -7,10 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Pengiriman {
-    public enum TipePengiriman {
-        DOMESTIK,
-        INTERNASIONAL
-    }
     public enum StatusPengiriman {
         MENUNGGU_KONFIRMASI,
         DIPROSES,
@@ -21,8 +17,8 @@ public class Pengiriman {
     }
 
     private String idPengiriman;
+    private String nomorResi;
     private String tujuan;
-    private TipePengiriman tipe;
     private StatusPengiriman status;
     private LocalDateTime tanggalDibuat;
     private LocalDateTime tanggalDiperbarui;
@@ -32,11 +28,11 @@ public class Pengiriman {
     private String noTelpPenerima;
     private List<Parcel> daftarParsel;
 
-    public Pengiriman(String idPengiriman, String tujuan, TipePengiriman tipe, String namaPengirim, String noTelpPengirim,
+    public Pengiriman(String idPengiriman, String nomorResi, String tujuan, String namaPengirim, String noTelpPengirim,
                       String namaPenerima, String noTelpPenerima) {
         this.idPengiriman = idPengiriman;
+        this.nomorResi = nomorResi;
         this.tujuan = tujuan;
-        this.tipe = tipe;
         this.namaPengirim = namaPengirim;
         this.noTelpPengirim = noTelpPengirim;
         this.namaPenerima = namaPenerima;
@@ -54,17 +50,17 @@ public class Pengiriman {
     public void setIdPengiriman(String idPengiriman) {
         this.idPengiriman = idPengiriman;
     }
+    public String getNomorResi() {
+        return nomorResi;
+    }
+    public void setNomorResi(String nomorResi) {
+        this.nomorResi = nomorResi;
+    }
     public String getTujuan() {
         return tujuan;
     }
     public void setTujuan(String tujuan) {
         this.tujuan = tujuan;
-    }
-    public TipePengiriman getTipe() {
-        return tipe;
-    }
-    public void setTipe(TipePengiriman tipe) {
-        this.tipe = tipe;
     }
     public StatusPengiriman getStatus() {
         return status;
