@@ -3,29 +3,23 @@ package com.labpro.pengiriman;
 import com.labpro.parsel.Parcel;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Pengiriman {
+
     public enum TipePengiriman {
         DOMESTIK,
         INTERNASIONAL
-    }
-    public enum StatusPengiriman {
-        MENUNGGU_KONFIRMASI,
-        DIPROSES,
-        MENUNGGU_KURIR,
-        DIKIRIM,
-        TIBA_DI_TUJUAN,
-        GAGAL
     }
 
     private String idPengiriman;
     private String tujuan;
     private TipePengiriman tipe;
     private StatusPengiriman status;
-    private LocalDate tanggalDibuat;
-    private LocalDate tanggalDiperbarui;
+    private LocalDateTime tanggalDibuat;
+    private LocalDateTime tanggalDiperbarui;
     private String namaPengirim;
     private String noTelpPengirim;
     private String namaPenerima;
@@ -45,8 +39,8 @@ public class Pengiriman {
         this.namaPenerima = namaPenerima;
         this.noTelpPenerima = noTelpPenerima;
         this.status = StatusPengiriman.MENUNGGU_KONFIRMASI;
-        this.tanggalDibuat = LocalDate.now();
-        this.tanggalDiperbarui = LocalDate.now();
+        this.tanggalDibuat = LocalDateTime.now();
+        this.tanggalDiperbarui = LocalDateTime.now();
         this.daftarParsel = new ArrayList<>();
         this.idCourier = idCourier;
     }
@@ -73,15 +67,17 @@ public class Pengiriman {
     public StatusPengiriman getStatus() {
         return status;
     }
-    public void setStatus(StatusPengiriman status) {
-        this.status = status;
-        this.tanggalDiperbarui = LocalDate.now(); // Update waktu saat status berubah
+    public void setStatus(StatusPengiriman nextStatus) {
+        this.status = nextStatus;
     }
-    public LocalDate getTanggalDibuat() {
+    public LocalDateTime getTanggalDibuat() {
         return tanggalDibuat;
     }
-    public LocalDate getTanggalDiperbarui() {
+    public LocalDateTime getTanggalDiperbarui() {
         return tanggalDiperbarui;
+    }
+    public void setTanggalDiperbarui(LocalDateTime tanggalDiperbarui) {
+        this.tanggalDibuat = tanggalDiperbarui;
     }
     public String getNamaPengirim() {
         return namaPengirim;
