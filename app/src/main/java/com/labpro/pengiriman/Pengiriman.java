@@ -2,7 +2,7 @@ package com.labpro.pengiriman;
 
 import com.labpro.parsel.Parcel;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,16 +24,19 @@ public class Pengiriman {
     private String tujuan;
     private TipePengiriman tipe;
     private StatusPengiriman status;
-    private LocalDateTime tanggalDibuat;
-    private LocalDateTime tanggalDiperbarui;
+    private LocalDate tanggalDibuat;
+    private LocalDate tanggalDiperbarui;
     private String namaPengirim;
     private String noTelpPengirim;
     private String namaPenerima;
     private String noTelpPenerima;
     private List<Parcel> daftarParsel;
+    private String idCourier;
+
+    public Pengiriman() {}
 
     public Pengiriman(String idPengiriman, String tujuan, TipePengiriman tipe, String namaPengirim, String noTelpPengirim,
-                      String namaPenerima, String noTelpPenerima) {
+                      String namaPenerima, String noTelpPenerima, String idCourier) {
         this.idPengiriman = idPengiriman;
         this.tujuan = tujuan;
         this.tipe = tipe;
@@ -42,9 +45,10 @@ public class Pengiriman {
         this.namaPenerima = namaPenerima;
         this.noTelpPenerima = noTelpPenerima;
         this.status = StatusPengiriman.MENUNGGU_KONFIRMASI;
-        this.tanggalDibuat = LocalDateTime.now();
-        this.tanggalDiperbarui = LocalDateTime.now();
+        this.tanggalDibuat = LocalDate.now();
+        this.tanggalDiperbarui = LocalDate.now();
         this.daftarParsel = new ArrayList<>();
+        this.idCourier = idCourier;
     }
 
     // Getter dan Setter
@@ -71,12 +75,12 @@ public class Pengiriman {
     }
     public void setStatus(StatusPengiriman status) {
         this.status = status;
-        this.tanggalDiperbarui = LocalDateTime.now(); // Update waktu saat status berubah
+        this.tanggalDiperbarui = LocalDate.now(); // Update waktu saat status berubah
     }
-    public LocalDateTime getTanggalDibuat() {
+    public LocalDate getTanggalDibuat() {
         return tanggalDibuat;
     }
-    public LocalDateTime getTanggalDiperbarui() {
+    public LocalDate getTanggalDiperbarui() {
         return tanggalDiperbarui;
     }
     public String getNamaPengirim() {
@@ -93,6 +97,12 @@ public class Pengiriman {
     }
     public List<Parcel> getDaftarParsel() {
         return daftarParsel;
+    }
+    public String getIdCourier() {
+        return idCourier;
+    }
+    public void setIdCourier(String idCourier) {
+        this.idCourier = idCourier;
     }
 
     // Operasi terkait parsel

@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import java.time.LocalDate;
 
 public class Courier {
+    private String id;
     private String name;
     private Gender gender;
 
@@ -13,11 +14,15 @@ public class Courier {
 
     public Courier() {} // Constructor untuk jackson package
 
-    public Courier(String name, Gender gender, LocalDate birthDate) {
+    public Courier(String name, Gender gender, LocalDate birthDate, String id) {
         this.name = name;
         this.gender = gender;
         this.birthDate = birthDate;
+        this.id = id;
     }
+
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }

@@ -25,12 +25,6 @@ public class ProfileController {
 
     @FXML
     public void initialize() {
-        if (SessionManager.isAdmin()) {
-            adminSection.setVisible(true);
-        } else {
-            adminSection.setVisible(false);
-        }
-
         if (SessionManager.getCurrentUser() instanceof UserCourier) {
             UserCourier userCourier = (UserCourier) SessionManager.getCurrentUser();
             Courier courier = userCourier.getCourier();
@@ -51,48 +45,12 @@ public class ProfileController {
         } else {
             SceneController.switchTo("/view/CourierDashboard.fxml");
         }
-
     }
 
     @FXML
     private void handleLogout() {
         SessionManager.logout();
         SceneController.switchTo("/view/LoginView.fxml");
-    }
-
-    @FXML
-    private void handleCreateCourier() {
-        String name = newCourierNameField.getText().trim();
-        String genderStr = newCourierGenderBox.getValue();
-        LocalDate birthDate = newCourierBirthDate.getValue();
-
-        if (name.isEmpty() || genderStr == null || birthDate == null) {
-            showAlert("All fields are required.");
-            return;
-        }
-
-        // Load dulu
-        CourierRepository courierRepository = new CourierRepository("data/courier.json", new JSONDataStoreAdapter());
-        List<Courier> couriers = courierRepository.findAll();
-
-        if (courierRepository.findByName(name) != null) {
-            showAlert("We found an existing courier with the same name.");
-            return;
-        }
-
-        Courier newCourier = new Courier(name, Gender.valueOf(genderStr), birthDate);
-        couriers.add(newCourier); // Tambah ke list load
-        courierRepository.saveAll(couriers); // Lalu simpan
-
-        showAlert("New courier created.");
-    }
-
-    private void showAlert(String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Information");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
     }
 
 }
