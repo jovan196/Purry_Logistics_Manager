@@ -10,10 +10,10 @@
       spacing="20" alignment="CENTER">
     <padding><Insets top="20" left="20" right="20" bottom="20"/></padding>
 
-    <Label text="Halaman Profil" style="-fx-font-size: 18px;"/>
+    <Label text="Profile Page 🧍" style="-fx-font-size: 18px;"/>
 
     <HBox spacing="10" alignment="CENTER">
-        <Label text="Nama: "/>
+        <Label text="Name: "/>
         <Label fx:id="nameLabel" text=""/>
     </HBox>
 
@@ -23,7 +23,7 @@
     </HBox>
 
     <HBox spacing="10" alignment="CENTER">
-        <Label text="Tanggal Lahir: "/>
+        <Label text="Birth Date: "/>
         <Label fx:id="birthDateLabel" text=""/>
     </HBox>
 
