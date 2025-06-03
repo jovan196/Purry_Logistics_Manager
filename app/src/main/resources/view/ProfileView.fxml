@@ -4,6 +4,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.geometry.Insets?>
 
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.labpro.controller.ProfileController"
@@ -26,6 +28,41 @@
         <Label text="Birth Date: "/>
         <Label fx:id="birthDateLabel" text=""/>
     </HBox>
+
+    <!-- Form khusus Admin -->
+    <VBox fx:id="adminSection" spacing="10" alignment="CENTER">
+        <Separator />
+        <Label text="Add New Courier:"/>
+
+        <VBox spacing="10" alignment="CENTER">
+
+            <HBox spacing="10" alignment="CENTER">
+                <Label text="Name: "/>
+                <TextField fx:id="newCourierNameField" promptText=""/>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Label text="Gender: "/>
+                <ComboBox fx:id="newCourierGenderBox">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="MALE"/>
+                            <String fx:value="FEMALE"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Label text="Date: "/>
+                <DatePicker fx:id="newCourierBirthDate"/>
+            </HBox>
+
+            <Button text="Add" onAction="#handleCreateCourier"/>
+        </VBox>
+
+        <Separator />
+    </VBox>
 
     <Button text="Logout" onAction="#handleLogout"/>
     <Button text="Back to Dashboard" onAction="#handleGoToDashboard"/>
