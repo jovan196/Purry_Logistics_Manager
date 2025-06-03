@@ -11,22 +11,22 @@
     <padding><Insets top="20" left="20" right="20" bottom="20"/></padding>
 
     <Label text="Halaman Profil" style="-fx-font-size: 18px;"/>
-    <Label fx:id="nameLabel" text="Nama Pengguna"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Label text="Nama: "/>
+        <Label fx:id="nameLabel" text=""/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Label text="Gender: "/>
+        <Label fx:id="genderLabel" text=""/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Label text="Tanggal Lahir: "/>
+        <Label fx:id="birthDateLabel" text=""/>
+    </HBox>
 
     <Button text="Logout" onAction="#handleLogout"/>
     <Button text="Back to Dashboard" onAction="#handleGoToDashboard"/>
-
-<!--    <VBox fx:id="adminSection" spacing="10" alignment="CENTER">-->
-<!--        <Separator />-->
-<!--        <Label text="Admin Panel"/>-->
-<!--        <HBox spacing="10" alignment="CENTER">-->
-<!--            <TextField fx:id="newCourierNameField" promptText="Nama Kurir Baru"/>-->
-<!--            <Button text="Buat Kurir" onAction="#handleCreateCourier"/>-->
-<!--        </HBox>-->
-<!--        <HBox spacing="10" alignment="CENTER">-->
-<!--            <TextField fx:id="loginCourierField" promptText="Nama Kurir untuk Login"/>-->
-<!--            <Button text="Login sebagai Kurir" onAction="#handleLoginAsCourier"/>-->
-<!--        </HBox>-->
-<!--        <Label fx:id="errorLabel" textFill="red"/>-->
-<!--    </VBox>-->
 </VBox>

@@ -1,27 +1,25 @@
 package com.labpro.auth;
 
+import com.labpro.courier.Courier;
+
 public class UserCourier implements User {
-    private String name;
+    private Courier courier;
 
-    public UserCourier(String name) {
-        if (name == null || name.length() < 3) {
-            throw new IllegalArgumentException("Nama kurir minimal 3 karakter");
-        }
-        this.name = name;
-    }
-
-    // AUTHENTICATION PURPOSES
-    @Override
-    public String getUsername() {
-        return name;
-    }
-
-    public void setUsername(String username) {
-        this.name = username;
+    public UserCourier(Courier courier) {
+        this.courier = courier;
     }
 
     @Override
     public Role getRole() {
         return Role.COURIER;
+    }
+
+    public Courier getCourier() {
+        return courier;
+    }
+
+    @Override
+    public String getUsername() {
+        return courier.getName();
     }
 }

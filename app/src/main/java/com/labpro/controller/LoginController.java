@@ -1,5 +1,7 @@
 package com.labpro.controller;
 
+import com.labpro.auth.Admin;
+import com.labpro.auth.*;
 import com.labpro.datastore.JSONDataStoreAdapter;
 import com.labpro.courier.Courier;
 import com.labpro.repository.CourierRepository;
@@ -24,20 +26,24 @@ public class LoginController {
         String name = nameField.getText().trim();
 
         if (name.isEmpty()) {
-            showAlert("Nama tidak boleh kosong.");
+            showAlert("Name Can't Be Empty.");
             return;
         }
 
         if (name.equals("Admin")) {
-            showAlert("Login berhasil. Selamat datang, Admin!");
+            Admin admin = new Admin();
+            SessionManager.login(admin);
+            showAlert("Successfully Logged In. Hello there, Admin!");
             SceneController.switchTo("/view/AdminDashboard.fxml");
         } else {
             Courier courier = courierRepository.findByName(name);
             if (courier != null) {
-                showAlert("Login berhasil. Selamat datang, " + courier.getName() + "!");
+                UserCourier courierUser = new UserCourier(courier);
+                SessionManager.login(courierUser);
+                showAlert("Successfully Logged In. Hello there, " + courier.getName() + "!");
                 SceneController.switchTo("/view/CourierDashboard.fxml");
             } else {
-                showAlert("Kurir tidak ditemukan.");
+                showAlert("Sorry, We Couldn't Find That Name.");
             }
         }
     }
