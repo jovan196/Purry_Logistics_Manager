@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml" fx:controller="com.labpro.controller.ParcelManagementController">
+    <padding><Insets top="20" left="20" right="20" bottom="20"/></padding>
+
+    <!-- Header -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Manajemen Parsel 📦" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Kembali ke Dashboard" onAction="#goBack"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Add/Edit Parcel Form -->
+    <VBox spacing="10" style="-fx-padding: 15; -fx-border-color: #cccccc; -fx-border-width: 1; -fx-background-color: #f9f9f9;">
+        <Label text="Tambah/Edit Parsel" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        
+        <GridPane hgap="10" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints minWidth="100" prefWidth="120"/>
+                <ColumnConstraints minWidth="200" prefWidth="300"/>
+            </columnConstraints>
+
+            <Label text="ID Parsel:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="idField" promptText="Masukkan ID parsel" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Dimensi P (cm):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="dimensiPField" promptText="Panjang dalam cm" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Dimensi L (cm):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="dimensiLField" promptText="Lebar dalam cm" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="Dimensi T (cm):" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="dimensiTField" promptText="Tinggi dalam cm" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+            <Label text="Berat (gram):" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+            <TextField fx:id="beratField" promptText="Berat dalam gram" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+            <Label text="Jenis Barang:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+            <TextField fx:id="jenisField" promptText="e.g., Pakaian, Elektronik" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+        </GridPane>
+
+        <HBox spacing="10">
+            <Button fx:id="saveButton" text="Simpan" onAction="#handleSave" style="-fx-background-color: #007bff; -fx-text-fill: white;"/>
+            <Button text="Batal" onAction="#handleCancel"/>
+            <Label fx:id="statusLabel" textFill="blue"/>
+        </HBox>
+    </VBox>
+
+    <!-- Parcel List -->
+    <VBox spacing="10">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Daftar Parsel" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Refresh" onAction="#refreshList"/>
+        </HBox>
+
+        <TableView fx:id="parcelTable" prefHeight="400">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID Parsel" prefWidth="100"/>
+                <TableColumn fx:id="dimensiColumn" text="Dimensi (P×L×T)" prefWidth="120"/>
+                <TableColumn fx:id="beratColumn" text="Berat (g)" prefWidth="80"/>
+                <TableColumn fx:id="jenisColumn" text="Jenis Barang" prefWidth="150"/>
+                <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+                <TableColumn fx:id="actionColumn" text="Aksi" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

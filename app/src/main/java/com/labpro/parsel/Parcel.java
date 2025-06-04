@@ -9,6 +9,8 @@ public class Parcel {
     private String jenis;
     private Boolean registered;
 
+    public Parcel() {} // Constructor untuk jackson package
+
     public Parcel(String id, int dimensiP, int dimensiL, int dimensiT, int berat, String jenis) {
         this.id = id;
         this.dimensiP = dimensiP;
@@ -38,6 +40,9 @@ public class Parcel {
     public String getJenis() {
         return jenis;
     }
+    public Boolean getRegistered() {
+        return registered;
+    }
 
     // Setter
     public void setId(String id) {
@@ -57,6 +62,9 @@ public class Parcel {
     }
     public void setJenis(String jenis) {
         this.jenis = jenis;
+    }
+    public void setRegistered(Boolean registered) {
+        this.registered = registered;
     }
     public void markAsRegistered() {
         this.registered = true;
