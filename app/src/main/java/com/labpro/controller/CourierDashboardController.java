@@ -17,7 +17,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public class CourierDashboardController {
-
     @FXML private TableView<Pengiriman> pengirimanTable;
     @FXML private TableColumn<Pengiriman, String> idColumn;
     @FXML private TableColumn<Pengiriman, String> tujuanColumn;
@@ -28,19 +27,15 @@ public class CourierDashboardController {
     @FXML
     public void initialize() {
         pengirimanRepository = new PengirimanRepository("data/pengiriman.json", new JSONDataStoreAdapter());
-
         idColumn.setCellValueFactory(cellData ->
                 new SimpleStringProperty(cellData.getValue().getIdPengiriman())
         );
-
         tujuanColumn.setCellValueFactory(cellData ->
                 new SimpleStringProperty(cellData.getValue().getTujuan())
         );
-
         statusColumn.setCellValueFactory(cellData ->
                 new SimpleStringProperty(cellData.getValue().getStatus().name())
         );
-
         loadPengirimanForCourier();
     }
 
