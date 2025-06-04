@@ -9,7 +9,6 @@ public class CustomsInformation {
         this.pathDokumenPdf = pathDokumenPdf;
     }
 
-    // getter setter
     public String getKodePajak() {
         return kodePajak;
     }
