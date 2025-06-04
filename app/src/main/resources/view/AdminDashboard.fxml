@@ -8,4 +8,6 @@
     <Label text="Admin Dashboard 👨‍💼" style="-fx-font-size: 18px;"/>
     <Button text="See Profile" onAction="#goToProfile"/>
 
+    <Button text="Ke Management Kurir" onAction="#goToManCourierController"/>
+
 </VBox>

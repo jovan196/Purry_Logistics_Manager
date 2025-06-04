@@ -1,4 +1,4 @@
-.PHONY: build run test clean all
+c.PHONY: build run test clean all
 
 # Build with JavaFX
 build:

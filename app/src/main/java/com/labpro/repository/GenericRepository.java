@@ -15,12 +15,10 @@ public class GenericRepository<T> implements Repository<T> {
         this.clazz = clazz;
         this.dataStoreAdapter = dataStoreAdapter;
     }
-
     @Override
     public List<T> findAll() {
         return dataStoreAdapter.loadList(path, clazz);
     }
-
     @Override
     public void saveAll(List<T> entities) {
         dataStoreAdapter.saveList(path, entities, clazz);
