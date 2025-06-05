@@ -19,6 +19,8 @@ import java.util.List;
 public class CourierDashboardController {
     @FXML private TableView<Pengiriman> pengirimanTable;
     @FXML private TableColumn<Pengiriman, String> idColumn;
+    @FXML private TableColumn<Pengiriman, String> penerimaColumn;
+    @FXML private TableColumn<Pengiriman, String> telpColumn;
     @FXML private TableColumn<Pengiriman, String> tujuanColumn;
     @FXML private TableColumn<Pengiriman, String> statusColumn;
 
@@ -27,8 +29,15 @@ public class CourierDashboardController {
     @FXML
     public void initialize() {
         pengirimanRepository = new PengirimanRepository("data/pengiriman.json", new JSONDataStoreAdapter());
+        pengirimanTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         idColumn.setCellValueFactory(cellData ->
                 new SimpleStringProperty(cellData.getValue().getIdPengiriman())
+        );
+        penerimaColumn.setCellValueFactory(cellData ->
+                new SimpleStringProperty(cellData.getValue().getNamaPenerima())
+        );
+        telpColumn.setCellValueFactory(cellData ->
+                new SimpleStringProperty(cellData.getValue().getNoTelpPenerima())
         );
         tujuanColumn.setCellValueFactory(cellData ->
                 new SimpleStringProperty(cellData.getValue().getTujuan())

@@ -36,10 +36,11 @@ public class ManCourierController  {
     @FXML
     public void initialize() {
         courierRepository = new CourierRepository("data/courier.json", new JSONDataStoreAdapter());
+        TabelManagementKurir.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         fotoprofilkurirColumn.setCellValueFactory(cellData -> {
             ImageView imageView = new ImageView(cellData.getValue().getFotoProfil());
-            imageView.setFitWidth(64);
-            imageView.setFitHeight(64);
+            imageView.setFitWidth(40);
+            imageView.setFitHeight(40);
             imageView.setPreserveRatio(true);
             return new javafx.beans.property.SimpleObjectProperty<>(imageView);
         });
