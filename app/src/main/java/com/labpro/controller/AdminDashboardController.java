@@ -19,6 +19,7 @@ public class AdminDashboardController {
     @FXML
     private void goToParcelManagement() {
         SceneController.switchTo("/view/ParcelManagement.fxml");
+    }
 
     @FXML
     private void goToManCourierController() {
