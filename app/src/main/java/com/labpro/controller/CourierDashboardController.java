@@ -94,12 +94,6 @@ public class CourierDashboardController {
         SceneController.switchTo("/view/ProfileView.fxml");
     }
 
-    @FXML
-    private void handleLogout() {
-        SessionManager.logout();
-        SceneController.switchTo("/view/LoginView.fxml");
-    }
-
     private void showAlert(String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Information");

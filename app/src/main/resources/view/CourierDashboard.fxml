@@ -21,7 +21,6 @@
     <Separator />
     <HBox spacing="10" alignment="CENTER">
         <Button text="See Profile" onAction="#goToProfile"/>
-        <Button text="Logout" onAction="#handleLogout"/>
     </HBox>
 
 </VBox>
