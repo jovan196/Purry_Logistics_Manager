@@ -1,12 +1,10 @@
 package com.labpro.controller;
 
 import com.labpro.auth.Admin;
-import com.labpro.auth.SessionManager;
-import com.labpro.auth.UserCourier;
-import com.labpro.courier.Courier;
+import com.labpro.auth.*;
 import com.labpro.datastore.JSONDataStoreAdapter;
+import com.labpro.courier.Courier;
 import com.labpro.repository.CourierRepository;
-
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
@@ -32,7 +30,7 @@ public class LoginController {
             return;
         }
 
-        if ("Admin".equalsIgnoreCase(name)) {
+        if (name.equals("Admin")) {
             Admin admin = new Admin();
             SessionManager.login(admin);
             showAlert("Successfully Logged In. Hello there, Admin!");

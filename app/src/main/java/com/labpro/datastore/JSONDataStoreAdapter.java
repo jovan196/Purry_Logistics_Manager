@@ -13,11 +13,9 @@ import java.util.List;
 
 public class JSONDataStoreAdapter implements DataStoreAdapter {
     private final ObjectMapper objectMapper = new ObjectMapper();
-
     public JSONDataStoreAdapter() {
         objectMapper.registerModule(new JavaTimeModule());
     }
-
     @Override
     public <T> void saveList(String path, List<T> data, Class<T[]> clazz) {
         try {
@@ -27,7 +25,6 @@ public class JSONDataStoreAdapter implements DataStoreAdapter {
             e.printStackTrace();
         }
     }
-
     @Override
     public <T> List<T> loadList(String path, Class<T[]> clazz) {
         try {
