@@ -7,11 +7,13 @@ import com.labpro.datastore.JSONDataStoreAdapter;
 import com.labpro.pengiriman.Pengiriman;
 import com.labpro.pengiriman.StatusPengiriman;
 import com.labpro.repository.PengirimanRepository;
+import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.layout.HBox;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -22,7 +24,7 @@ public class CourierDashboardController {
     @FXML private TableColumn<Pengiriman, String> penerimaColumn;
     @FXML private TableColumn<Pengiriman, String> telpColumn;
     @FXML private TableColumn<Pengiriman, String> tujuanColumn;
-    @FXML private TableColumn<Pengiriman, String> statusColumn;
+    @FXML private TableColumn<Pengiriman, StatusPengiriman> statusColumn;
 
     private PengirimanRepository pengirimanRepository;
 
@@ -30,6 +32,7 @@ public class CourierDashboardController {
     public void initialize() {
         pengirimanRepository = new PengirimanRepository("data/pengiriman.json", new JSONDataStoreAdapter());
         pengirimanTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
         idColumn.setCellValueFactory(cellData ->
                 new SimpleStringProperty(cellData.getValue().getIdPengiriman())
         );
@@ -43,8 +46,48 @@ public class CourierDashboardController {
                 new SimpleStringProperty(cellData.getValue().getTujuan())
         );
         statusColumn.setCellValueFactory(cellData ->
-                new SimpleStringProperty(cellData.getValue().getStatus().name())
+                new ReadOnlyObjectWrapper<>(cellData.getValue().getStatus())
         );
+        statusColumn.setCellFactory(column -> new TableCell<>() {
+            private final ComboBox<StatusPengiriman> statusComboBox = new ComboBox<>();
+
+            {
+                statusComboBox.getItems().addAll(
+                        StatusPengiriman.MENUNGGU_KURIR,
+                        StatusPengiriman.DIKIRIM,
+                        StatusPengiriman.TIBA_DI_TUJUAN,
+                        StatusPengiriman.GAGAL
+                );
+
+                statusComboBox.setOnAction(event -> {
+                    Pengiriman pengiriman = getTableView().getItems().get(getIndex());
+                    StatusPengiriman selectedStatus = statusComboBox.getValue();
+                    pengiriman.setStatus(selectedStatus);
+                    pengiriman.setTanggalDiperbarui(LocalDateTime.now());
+
+                    List<Pengiriman> all = pengirimanRepository.findAll();
+                    for (Pengiriman p : all) {
+                        if (p.getIdPengiriman().equals(pengiriman.getIdPengiriman())) {
+                            p.setStatus(selectedStatus);
+                            p.setTanggalDiperbarui(LocalDateTime.now());
+                        }
+                    }
+                    pengirimanRepository.saveAll(all);
+                    showAlert("Status pengiriman berhasil diperbarui ke: " + selectedStatus);
+                });
+            }
+
+            @Override
+            protected void updateItem(StatusPengiriman item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setGraphic(null);
+                } else {
+                    statusComboBox.setValue(item);
+                    setGraphic(statusComboBox);
+                }
+            }
+        });
         loadPengirimanForCourier();
     }
 
