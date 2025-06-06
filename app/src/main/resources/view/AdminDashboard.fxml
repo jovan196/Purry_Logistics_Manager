@@ -5,8 +5,9 @@
 
 <VBox spacing="20" alignment="CENTER" xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml" fx:controller="com.labpro.controller.AdminDashboardController">
-    <Label text="Admin Dashboard 👨‍💼" style="-fx-font-size: 18px;"/>
-    <Button text="Manajemen Parsel" onAction="#goToParcelManagement" style="-fx-background-color: #007bff; -fx-text-fill: white;"/>
-    <Button text="Ke Management Kurir" onAction="#goToManCourierController"/>
-    <Button text="See Profile" onAction="#goToProfile"/>
+<Label text="Admin Dashboard 👨‍💼" style="-fx-font-size: 18px;"/>
+<Label fx:id="clockLabel" text="00::00::00" style="-fx-font-size: 16px; -fx-text-fill: #007bff;"/>
+<Button text="Manajemen Parsel" onAction="#goToParcelManagement" style="-fx-background-color: #007bff; -fx-text-fill: white;"/>
+<Button text="Ke Management Kurir" onAction="#goToManCourierController" style="-fx-background-color: #007bff; -fx-text-fill: white;"/>
+<Button text="See Profile" onAction="#goToProfile" style="-fx-background-color: #007bff; -fx-text-fill: white;"/>
 </VBox>
