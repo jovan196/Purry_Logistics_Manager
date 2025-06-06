@@ -1,77 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.Cursor?>
-<?import javafx.scene.effect.Bloom?>
-<?import javafx.scene.effect.DropShadow?>
-<?import javafx.scene.effect.Glow?>
-<?import javafx.scene.effect.InnerShadow?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.paint.Color?>
-<?import javafx.scene.text.Font?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-
+<?import javafx.scene.image.*?>
 
 <VBox spacing="20" alignment="CENTER" xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml" fx:controller="com.labpro.controller.LoginController"
-      style="-fx-background-color: linear-gradient(to bottom right, #232526, #414345);">
+      xmlns:fx="http://javafx.com/fxml" fx:controller="com.labpro.controller.LoginController">
    <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
 
-<Pane prefHeight="336.0" prefWidth="602.0">
-   <children>
-      <ImageView fitHeight="343.0" fitWidth="612.0" layoutX="-4.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../assets/vecteezy_futuristic-gaming-background-in-livestream-vector_6970462.jpg" />
-<!--            buat background-->
-         </image>
-      </ImageView>
-      <ImageView fitHeight="89.0" fitWidth="136.0" layoutX="154.0" layoutY="83.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../assets/perry2-removebg-preview.png" />
-<!--            perry-->
-         </image>
-      </ImageView>
-      <Label contentDisplay="RIGHT" graphicTextGap="1000.0" layoutX="292.0" layoutY="86.0" nodeOrientation="RIGHT_TO_LEFT" prefHeight="82.0" prefWidth="166.0" text="Welcome to OWCA Logisitcs" textAlignment="CENTER" textFill="#ff2190" textOverrun="LEADING_ELLIPSIS" wrapText="true">
-         <font>
-            <Font name="Comic Sans MS Bold" size="20.0" />
-         </font>
-         <cursor>
-            <Cursor fx:constant="NONE" />
-         </cursor>
-         <effect>
-            <Bloom threshold="0.23" />
-         </effect>
-      </Label>
-      <Label graphicTextGap="1231.0" layoutX="252.0" layoutY="188.0" prefHeight="21.0" prefWidth="166.0" text="Anda siapa ? " textAlignment="CENTER" textFill="#ffee36" wrapText="true">
-         <font>
-            <Font name="Trebuchet MS Bold" size="18.0" />
-         </font>
-         <effect>
-            <DropShadow>
-               <color>
-                  <Color red="1.0" green="0.9166666865348816" />
-               </color>
-            </DropShadow>
-         </effect>
-      </Label>
-      <TextField fx:id="nameField" layoutX="240.0" layoutY="219.0" promptText="Enter here..." style="-fx-background-radius: 10; -fx-background-color: #232526; -fx-text-fill: #fff; -fx-prompt-text-fill: #aaa; -fx-border-color: #ff2190; -fx-border-radius: 10;">
-         <font>
-            <Font name="Marlett" size="12.0" />
-         </font>
-         <effect>
-            <InnerShadow color="#ff2190" radius="3.0" />
-         </effect>
-      </TextField>
-      <Button fx:id="handleLogin"  layoutX="278.0" layoutY="253.0" mnemonicParsing="false" onAction="#handleLogin" style="-fx-background-color: linear-gradient(to right, #ff2190, #ffee36); -fx-background-radius: 20; -fx-text-fill: #232526; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, #ffee36, 8, 0.5, 0, 2); -fx-cursor: hand;" text="Login">
-         <font>
-            <Font name="Trebuchet MS" size="12.0" />
-         </font>
-         <effect>
-            <Glow level="0.2" />
-         </effect>
-      </Button>
-   </children>
-</Pane>
+   <ImageView fx:id="logoImageView" fitHeight="100" fitWidth="120"/>
+
+   <Label text="Welcome To OWCA Logistics!" style="-fx-font-size: 25px;"/>
+
+   <Label text="Enter Username to Login"/>
+
+   <VBox spacing="10" alignment="CENTER">
+      <TextField fx:id="nameField" maxWidth="200"/>
+      <Button text="Login" onAction="#handleLogin" style="-fx-background-color: #007bff; -fx-text-fill: white;"/>
+   </VBox>
+
+   <Label fx:id="errorLabel" textFill="red"/>
 </VBox>
