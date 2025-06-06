@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.TabbedDashboardController">
+   <top>
+      <VBox spacing="10" style="-fx-padding: 10;">
+         <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="📦 Courier Management System" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="🔄 Refresh All" onAction="#refreshAllData" style="-fx-background-color: #6c757d; -fx-text-fill: white;" />
+            <Button text="👤 Profile" onAction="#goToProfile" style="-fx-background-color: #17a2b8; -fx-text-fill: white;" />
+            <Button text="🚪 Logout" onAction="#handleLogout" style="-fx-background-color: #dc3545; -fx-text-fill: white;" />
+         </HBox>
+         <Separator />
+      </VBox>
+   </top>
+   <center>
+      <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE">
+         
+         <!-- PENGIRIMAN TAB -->
+         <Tab fx:id="pengirimanTab" text="📦 Pengiriman">
+            <ScrollPane fitToWidth="true" fitToHeight="true">
+               <VBox spacing="15" style="-fx-padding: 15;">
+                  
+                  <!-- Form Section -->
+                  <VBox spacing="10" style="-fx-border-color: #dee2e6; -fx-border-radius: 5; -fx-padding: 15; -fx-background-color: #f8f9fa;">
+                     <Label text="📝 Form Pengiriman" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                     
+                     <GridPane hgap="10" vgap="10">
+                        <columnConstraints>
+                           <ColumnConstraints minWidth="120" />
+                           <ColumnConstraints minWidth="200" />
+                           <ColumnConstraints minWidth="120" />
+                           <ColumnConstraints minWidth="200" />
+                        </columnConstraints>
+                        
+                        <Label text="ID Pengiriman:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="pengirimanIdField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        
+                        <Label text="Tujuan:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <TextField fx:id="pengirimanTujuanField" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                        
+                        <Label text="Tipe:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="pengirimanTipeCombo" GridPane.columnIndex="1" GridPane.rowIndex="1" maxWidth="Infinity" />
+                        
+                        <Label text="Kurir:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="pengirimanCourierCombo" GridPane.columnIndex="3" GridPane.rowIndex="1" maxWidth="Infinity" />
+                        
+                        <Label text="Nama Pengirim:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="pengirimanPengirimField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        
+                        <Label text="Telp Pengirim:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                        <TextField fx:id="pengirimanTelpPengirimField" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                        
+                        <Label text="Nama Penerima:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <TextField fx:id="pengirimanPenerimaField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        
+                        <Label text="Telp Penerima:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                        <TextField fx:id="pengirimanTelpPenerimaField" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+                     </GridPane>
+                     
+                     <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button fx:id="pengirimanSaveButton" text="💾 Simpan" onAction="#handlePengirimanSave" style="-fx-background-color: #28a745; -fx-text-fill: white;" />
+                        <Button text="❌ Cancel" onAction="#handlePengirimanCancel" style="-fx-background-color: #6c757d; -fx-text-fill: white;" />
+                        <Label fx:id="pengirimanStatusLabel" />
+                     </HBox>
+                  </VBox>
+                  
+                  <!-- Table Section -->
+                  <VBox spacing="10">
+                     <Label text="📋 Daftar Pengiriman" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                     <TableView fx:id="pengirimanTable" prefHeight="400">
+                        <columns>
+                           <TableColumn fx:id="pengirimanIdColumn" text="ID" prefWidth="100" />
+                           <TableColumn fx:id="pengirimanTujuanColumn" text="Tujuan" prefWidth="120" />
+                           <TableColumn fx:id="pengirimanStatusColumn" text="Status" prefWidth="150" />
+                           <TableColumn fx:id="pengirimanTipeColumn" text="Tipe" prefWidth="100" />
+                           <TableColumn fx:id="pengirimanPengirimColumn" text="Pengirim" prefWidth="120" />
+                           <TableColumn fx:id="pengirimanPenerimaColumn" text="Penerima" prefWidth="120" />
+                           <TableColumn fx:id="pengirimanCourierColumn" text="Kurir" prefWidth="80" />
+                           <TableColumn fx:id="pengirimanActionColumn" text="Aksi" prefWidth="200" />
+                        </columns>
+                     </TableView>
+                  </VBox>
+               </VBox>
+            </ScrollPane>
+         </Tab>
+         
+         <!-- COURIER TAB -->
+         <Tab fx:id="courierTab" text="🧢 Kurir">
+            <ScrollPane fitToWidth="true" fitToHeight="true">
+               <VBox spacing="15" style="-fx-padding: 15;">
+                  
+                  <!-- Action Section -->
+                  <VBox spacing="10" style="-fx-border-color: #dee2e6; -fx-border-radius: 5; -fx-padding: 15; -fx-background-color: #f8f9fa;">
+                     <Label text="🛠️ Aksi Kurir" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                     <HBox spacing="10">
+                        <Button text="➕ Tambah Kurir" onAction="#handleCreateCourier" style="-fx-background-color: #007bff; -fx-text-fill: white;" />
+                     </HBox>
+                  </VBox>
+                  
+                  <!-- Table Section -->
+                  <VBox spacing="10">
+                     <Label text="👥 Daftar Kurir" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                     <TableView fx:id="courierTable" prefHeight="400">
+                        <columns>
+                           <TableColumn fx:id="courierPhotoColumn" text="Foto" prefWidth="80" />
+                           <TableColumn fx:id="courierNameColumn" text="Nama" prefWidth="150" />
+                           <TableColumn fx:id="courierGenderColumn" text="Gender" prefWidth="100" />
+                           <TableColumn fx:id="courierBirthColumn" text="Tanggal Lahir" prefWidth="120" />
+                           <TableColumn fx:id="courierActionColumn" text="Aksi" prefWidth="200" />
+                        </columns>
+                     </TableView>
+                  </VBox>
+               </VBox>
+            </ScrollPane>
+         </Tab>
+         
+         <!-- PARCEL TAB -->
+         <Tab fx:id="parcelTab" text="📋 Parsel">
+            <ScrollPane fitToWidth="true" fitToHeight="true">
+               <VBox spacing="15" style="-fx-padding: 15;">
+                  
+                  <!-- Form Section -->
+                  <VBox spacing="10" style="-fx-border-color: #dee2e6; -fx-border-radius: 5; -fx-padding: 15; -fx-background-color: #f8f9fa;">
+                     <Label text="📝 Form Parsel" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                     
+                     <GridPane hgap="10" vgap="10">
+                        <columnConstraints>
+                           <ColumnConstraints minWidth="120" />
+                           <ColumnConstraints minWidth="200" />
+                           <ColumnConstraints minWidth="120" />
+                           <ColumnConstraints minWidth="200" />
+                        </columnConstraints>
+                        
+                        <Label text="ID Parsel:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="parcelIdField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        
+                        <Label text="Jenis:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <TextField fx:id="parcelJenisField" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                        
+                        <Label text="Dimensi P (cm):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="parcelDimensiPField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        
+                        <Label text="Dimensi L (cm):" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <TextField fx:id="parcelDimensiLField" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                        
+                        <Label text="Dimensi T (cm):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="parcelDimensiTField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        
+                        <Label text="Berat (gram):" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                        <TextField fx:id="parcelBeratField" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                     </GridPane>
+                     
+                     <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button fx:id="parcelSaveButton" text="💾 Simpan" onAction="#handleParcelSave" style="-fx-background-color: #28a745; -fx-text-fill: white;" />
+                        <Button text="❌ Cancel" onAction="#handleParcelCancel" style="-fx-background-color: #6c757d; -fx-text-fill: white;" />
+                        <Label fx:id="parcelStatusLabel" />
+                     </HBox>
+                  </VBox>
+                  
+                  <!-- Table Section -->
+                  <VBox spacing="10">
+                     <Label text="📦 Daftar Parsel" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                     <TableView fx:id="parcelTable" prefHeight="400">
+                        <columns>
+                           <TableColumn fx:id="parcelIdColumn" text="ID" prefWidth="120" />
+                           <TableColumn fx:id="parcelDimensiColumn" text="Dimensi (P×L×T)" prefWidth="150" />
+                           <TableColumn fx:id="parcelBeratColumn" text="Berat (g)" prefWidth="100" />
+                           <TableColumn fx:id="parcelJenisColumn" text="Jenis" prefWidth="150" />
+                           <TableColumn fx:id="parcelStatusColumn" text="Status" prefWidth="120" />
+                           <TableColumn fx:id="parcelActionColumn" text="Aksi" prefWidth="160" />
+                        </columns>
+                     </TableView>
+                  </VBox>
+               </VBox>
+            </ScrollPane>
+         </Tab>
+         
+         <!-- TRACKING TAB -->
+         <Tab fx:id="trackingTab" text="🔍 Tracking">
+            <ScrollPane fitToWidth="true" fitToHeight="true">
+               <VBox spacing="15" style="-fx-padding: 15;">
+                  
+                  <!-- Filter Section -->
+                  <VBox spacing="10" style="-fx-border-color: #dee2e6; -fx-border-radius: 5; -fx-padding: 15; -fx-background-color: #f8f9fa;">
+                     <Label text="🔎 Filter Tracking" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                     <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Filter:" />
+                        <ComboBox fx:id="trackingFilterCombo" prefWidth="200" />
+                     </HBox>
+                  </VBox>
+                  
+                  <!-- Table Section -->
+                  <VBox spacing="10">
+                     <Label text="📜 Log Tracking Pengiriman" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                     <TableView fx:id="trackingTable" prefHeight="450">
+                        <columns>
+                           <TableColumn fx:id="trackingIdColumn" text="ID Log" prefWidth="150" />
+                           <TableColumn fx:id="trackingPengirimanIdColumn" text="ID Pengiriman" prefWidth="120" />
+                           <TableColumn fx:id="trackingTimestampColumn" text="Timestamp" prefWidth="180" />
+                           <TableColumn fx:id="trackingDescriptionColumn" text="Deskripsi" prefWidth="300" />
+                        </columns>
+                     </TableView>
+                  </VBox>
+               </VBox>
+            </ScrollPane>
+         </Tab>
+         
+      </TabPane>
+   </center>
+</BorderPane>

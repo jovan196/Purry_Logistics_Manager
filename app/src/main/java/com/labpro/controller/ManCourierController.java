@@ -1,22 +1,30 @@
 package com.labpro.controller;
 
 // import com.labpro.auth.SessionManager;
-import com.labpro.datastore.JSONDataStoreAdapter;
-
-import com.labpro.repository.CourierRepository;
-import com.labpro.courier.Courier;
-import com.labpro.courier.Gender;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.fxml.FXML;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.*;
-import javafx.scene.image.* ; 
 
+import com.labpro.courier.Courier;
+import com.labpro.courier.Gender;
+import com.labpro.datastore.JSONDataStoreAdapter;
+import com.labpro.repository.CourierRepository;
+
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button ;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 
 public class ManCourierController  {
@@ -252,11 +260,9 @@ public class ManCourierController  {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
-    }
-
-    public void handleGoToDashboard() {
+    }    public void handleGoToDashboard() {
         // ini bakal balik ke dashboard awal 
-        SceneController.switchTo("/view/AdminDashboard.fxml");
+        SceneController.switchTo("/view/TabbedDashboard.fxml");
     }
 }
 

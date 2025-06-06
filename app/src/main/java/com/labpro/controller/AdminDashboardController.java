@@ -14,11 +14,10 @@ public class AdminDashboardController {
     @FXML
     private void goToProfile() {
         SceneController.switchTo("/view/ProfileView.fxml");
-    }
-
-    @FXML
+    }    @FXML
     private void goToParcelManagement() {
         SceneController.switchTo("/view/ParcelManagement.fxml");
+    }
 
     @FXML
     private void goToManCourierController() {

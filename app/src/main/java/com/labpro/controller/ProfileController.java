@@ -1,9 +1,11 @@
 package com.labpro.controller;
 
-import com.labpro.auth.*;
+import com.labpro.auth.SessionManager;
+import com.labpro.auth.UserCourier;
 import com.labpro.courier.Courier;
+
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.Label;
 
 public class ProfileController {
 
@@ -24,15 +26,9 @@ public class ProfileController {
             genderLabel.setText("-");
             birthDateLabel.setText("-");
         }
-    }
-
-    @FXML
+    }    @FXML
     private void handleGoToDashboard() {
-        if (SessionManager.isAdmin()) {
-            SceneController.switchTo("/view/AdminDashboard.fxml");
-        } else {
-            SceneController.switchTo("/view/CourierDashboard.fxml");
-        }
+        SceneController.switchTo("/view/TabbedDashboard.fxml");
     }
 
     @FXML
