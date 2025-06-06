@@ -1,11 +1,18 @@
 package com.labpro.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.type.CollectionType;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDateTime;
-import java.util.ResourceBundle;
+import java.util.*;
 
 import com.labpro.pengiriman.Pengiriman;
+import com.labpro.pengiriman.pencarian.SearchCriteria;
+import com.labpro.pengiriman.pencarian.Searcher;
+import com.labpro.pengiriman.pencarian.ShipmentSearcher;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -30,9 +37,17 @@ public class ShipmentDashboard implements Initializable {
     @FXML private TableColumn<Pengiriman, String> typeColumn;
     @FXML private TableColumn<Pengiriman, Pengiriman.StatusPengiriman> statusColumn;
     @FXML private TableColumn<Pengiriman, LocalDateTime> createdDateColumn;
+
+    @FXML private TextField searchField;
+    @FXML private ComboBox<Pengiriman.StatusPengiriman> statusFilterComboBox;
+    @FXML private ToggleButton allFilterButton;
+    @FXML private ToggleButton domesticFilterButton;
+    @FXML private ToggleButton internationalFilterButton;
+
     @FXML private Button newShipmentButton;
 
     private ObservableList<Pengiriman> shipmentList = FXCollections.observableArrayList();
+    private ShipmentSearcher<Pengiriman> searcher;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -43,18 +58,48 @@ public class ShipmentDashboard implements Initializable {
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         createdDateColumn.setCellValueFactory(new PropertyValueFactory<>("tanggalDibuat"));
 
+        // Setup filter status
+        statusFilterComboBox.setItems(FXCollections.observableArrayList(Pengiriman.StatusPengiriman.values()));
+
         // Masukkan data dummy
-        loadDummyData();
+        loadDataFromJson();
+        searcher = new Searcher<>(shipmentList);
         shipmentTable.setItems(shipmentList);
     }
 
-    private void loadDummyData() {
+    private void loadDataFromJson() {
         try {
-            shipmentList.add(new Pengiriman("1001", "SPX001", "Jl. Merdeka No. 1", "John Doe", "081234567890", "Jane Roe", "087654321098"));
-            shipmentList.add(new Pengiriman("1002", "SPX002", "Jl. Sudirman No. 2", "Budi Santoso", "081234567891", "Siti Aminah", "087654321097"));
-        } catch (IllegalArgumentException e) {
+            ObjectMapper mapper = new ObjectMapper();
+            mapper.registerModule(new JavaTimeModule());
+
+            CollectionType listType = mapper.getTypeFactory()
+                    .constructCollectionType(List.class, Pengiriman.class);
+
+            List<Pengiriman> pengirimanData = mapper.readValue(
+                    new File("app/data/pengiriman.json"), listType);
+
+            shipmentList.setAll(pengirimanData);
+
+        } catch (Exception e) {
             e.printStackTrace();
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Gagal Membaca Data");
+            alert.setContentText("Gagal memuat data pengiriman dari JSON.");
+            alert.showAndWait();
         }
+    }
+
+    @FXML
+    private void handleSearch() {
+        String keyword = searchField.getText();
+        String tipe = "All";
+        if (domesticFilterButton.isSelected()) tipe = "Domestik";
+        else if (internationalFilterButton.isSelected()) tipe = "Internasional";
+        Pengiriman.StatusPengiriman status = statusFilterComboBox.getValue();
+
+        SearchCriteria criteria = new SearchCriteria(keyword, tipe, status);
+        Collection<? extends Pengiriman> result = searcher.search(criteria);
+        shipmentTable.setItems(FXCollections.observableArrayList(result));
     }
 
     @FXML

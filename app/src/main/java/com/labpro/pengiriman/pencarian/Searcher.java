@@ -21,14 +21,26 @@ public class Searcher<T extends Pengiriman> implements ShipmentSearcher<T> {
                 .filter(shipment -> {
                     boolean match = true;
 
-                    if (criteria.getId() != null && !criteria.getId().isEmpty()) {
-                        match &= shipment.getIdPengiriman().toLowerCase().contains(criteria.getId().toLowerCase());
+                    // Pencarian kata kunci di ID, tujuan, atau catatan
+                    if (criteria.getKeyword() != null && !criteria.getKeyword().isEmpty()) {
+                        String keywordLower = criteria.getKeyword().toLowerCase();
+                        match &= shipment.getIdPengiriman().toLowerCase().contains(keywordLower)
+                                || shipment.getAlamatTujuan().toLowerCase().contains(keywordLower)
+                                || shipment.getCatatan().toLowerCase().contains(keywordLower);
                     }
+
+                    // Filter tipe
+                    if (criteria.getTipe() != null && !criteria.getTipe().equalsIgnoreCase("All")) {
+                        if (criteria.getTipe().equalsIgnoreCase("Domestik")) {
+                            match &= !(shipment instanceof PengirimanInternasional);
+                        } else if (criteria.getTipe().equalsIgnoreCase("Internasional")) {
+                            match &= shipment instanceof PengirimanInternasional;
+                        }
+                    }
+
+                    // Filter status
                     if (criteria.getStatus() != null) {
                         match &= shipment.getStatus() == criteria.getStatus();
-                    }
-                    if (criteria.getTipe() != null) {
-                        match &= shipment.getTipe() == criteria.getTipe();
                     }
 
                     return match;
