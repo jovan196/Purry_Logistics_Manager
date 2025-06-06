@@ -78,8 +78,7 @@ public class TabbedDashboardController {
     @FXML private TableColumn<Courier, String> courierGenderColumn;
     @FXML private TableColumn<Courier, String> courierBirthColumn;
     @FXML private TableColumn<Courier, Void> courierActionColumn;
-    
-    // Parcel Tab Components
+      // Parcel Tab Components
     @FXML private TableView<Parcel> parcelTable;
     @FXML private TableColumn<Parcel, String> parcelIdColumn;
     @FXML private TableColumn<Parcel, String> parcelDimensiColumn;
@@ -87,15 +86,6 @@ public class TabbedDashboardController {
     @FXML private TableColumn<Parcel, String> parcelJenisColumn;
     @FXML private TableColumn<Parcel, String> parcelStatusColumn;
     @FXML private TableColumn<Parcel, Void> parcelActionColumn;
-    
-    @FXML private TextField parcelIdField;
-    @FXML private TextField parcelDimensiPField;
-    @FXML private TextField parcelDimensiLField;
-    @FXML private TextField parcelDimensiTField;
-    @FXML private TextField parcelBeratField;
-    @FXML private TextField parcelJenisField;
-    @FXML private Button parcelSaveButton;
-    @FXML private Label parcelStatusLabel;
     
     // Tracking Tab Components
     @FXML private TableView<TrackingPengiriman> trackingTable;
@@ -116,10 +106,8 @@ public class TabbedDashboardController {
     private ObservableList<Courier> courierList;
     private ObservableList<Parcel> parcelList;
     private ObservableList<TrackingPengiriman> trackingList;
-    
-    // Current editing objects
+      // Current editing objects
     private Pengiriman currentEditingPengiriman = null;
-    private Parcel currentEditingParcel = null;
 
     @FXML
     public void initialize() {
@@ -693,78 +681,91 @@ public class TabbedDashboardController {
             loadCourierData();
             loadCourierComboBox();
         }
-    }
-
-    // ====== PARCEL ACTION METHODS ======
+    }    // ====== PARCEL ACTION METHODS ======
     @FXML
-    private void handleParcelSave() {
-        try {
-            String id = parcelIdField.getText().trim();
-            String dimensiPText = parcelDimensiPField.getText().trim();
-            String dimensiLText = parcelDimensiLField.getText().trim();
-            String dimensiTText = parcelDimensiTField.getText().trim();
-            String beratText = parcelBeratField.getText().trim();
-            String jenis = parcelJenisField.getText().trim();
+    private void handleAddParcel() {
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Tambah Parsel");
+        dialog.setHeaderText("Input Data Parsel Baru");
 
-            if (id.isEmpty() || dimensiPText.isEmpty() || dimensiLText.isEmpty() || 
-                dimensiTText.isEmpty() || beratText.isEmpty() || jenis.isEmpty()) {
-                showParcelStatus("Semua field harus diisi!", true);
-                return;
-            }
+        Label idLabel = new Label("ID Parsel:");
+        TextField idField = new TextField();
+        Label dimensiPLabel = new Label("Dimensi P (cm):");
+        TextField dimensiPField = new TextField();
+        Label dimensiLLabel = new Label("Dimensi L (cm):");
+        TextField dimensiLField = new TextField();
+        Label dimensiTLabel = new Label("Dimensi T (cm):");
+        TextField dimensiTField = new TextField();
+        Label beratLabel = new Label("Berat (gram):");
+        TextField beratField = new TextField();
+        Label jenisLabel = new Label("Jenis Barang:");
+        TextField jenisField = new TextField();
 
-            int dimensiP = Integer.parseInt(dimensiPText);
-            int dimensiL = Integer.parseInt(dimensiLText);
-            int dimensiT = Integer.parseInt(dimensiTText);
-            int berat = Integer.parseInt(beratText);
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.add(idLabel, 0, 0);
+        grid.add(idField, 1, 0);
+        grid.add(dimensiPLabel, 0, 1);
+        grid.add(dimensiPField, 1, 1);
+        grid.add(dimensiLLabel, 0, 2);
+        grid.add(dimensiLField, 1, 2);
+        grid.add(dimensiTLabel, 0, 3);
+        grid.add(dimensiTField, 1, 3);
+        grid.add(beratLabel, 0, 4);
+        grid.add(beratField, 1, 4);
+        grid.add(jenisLabel, 0, 5);
+        grid.add(jenisField, 1, 5);
+        dialog.getDialogPane().setContent(grid);
 
-            if (dimensiP <= 0 || dimensiL <= 0 || dimensiT <= 0 || berat <= 0) {
-                showParcelStatus("Dimensi dan berat harus bernilai positif!", true);
-                return;
-            }
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
-            List<Parcel> parcels = parcelRepository.findAll();
+        dialog.showAndWait().ifPresent(result -> {
+            if (result == ButtonType.OK) {
+                try {
+                    String id = idField.getText().trim();
+                    String dimensiPText = dimensiPField.getText().trim();
+                    String dimensiLText = dimensiLField.getText().trim();
+                    String dimensiTText = dimensiTField.getText().trim();
+                    String beratText = beratField.getText().trim();
+                    String jenis = jenisField.getText().trim();
 
-            if (currentEditingParcel == null) {
-                // Adding new parcel
-                boolean idExists = parcels.stream().anyMatch(p -> p.getId().equalsIgnoreCase(id));
-                if (idExists) {
-                    showParcelStatus("ID parcel sudah ada!", true);
-                    return;
+                    if (id.isEmpty() || dimensiPText.isEmpty() || dimensiLText.isEmpty() || 
+                        dimensiTText.isEmpty() || beratText.isEmpty() || jenis.isEmpty()) {
+                        showError("Semua field harus diisi!");
+                        return;
+                    }
+
+                    int dimensiP = Integer.parseInt(dimensiPText);
+                    int dimensiL = Integer.parseInt(dimensiLText);
+                    int dimensiT = Integer.parseInt(dimensiTText);
+                    int berat = Integer.parseInt(beratText);
+
+                    if (dimensiP <= 0 || dimensiL <= 0 || dimensiT <= 0 || berat <= 0) {
+                        showError("Dimensi dan berat harus bernilai positif!");
+                        return;
+                    }
+
+                    List<Parcel> parcels = parcelRepository.findAll();
+                    boolean idExists = parcels.stream().anyMatch(p -> p.getId().equalsIgnoreCase(id));
+                    if (idExists) {
+                        showError("ID parcel sudah ada!");
+                        return;
+                    }
+
+                    Parcel newParcel = new Parcel(id, dimensiP, dimensiL, dimensiT, berat, jenis);
+                    parcels.add(newParcel);
+                    parcelRepository.saveAll(parcels);
+                    loadParcelData();
+                    showAlert("Parcel berhasil ditambahkan!");
+
+                } catch (NumberFormatException e) {
+                    showError("Dimensi dan berat harus berupa angka!");
+                } catch (Exception e) {
+                    showError("Terjadi kesalahan: " + e.getMessage());
                 }
-
-                Parcel newParcel = new Parcel(id, dimensiP, dimensiL, dimensiT, berat, jenis);
-                parcels.add(newParcel);
-                showParcelStatus("Parcel berhasil ditambahkan!", false);
-            } else {
-                // Editing existing parcel
-                if (currentEditingParcel.isRegistered()) {
-                    showParcelStatus("Parcel yang sudah registered tidak dapat diubah!", true);
-                    return;
-                }
-
-                currentEditingParcel.setId(id);
-                currentEditingParcel.setDimensiP(dimensiP);
-                currentEditingParcel.setDimensiL(dimensiL);
-                currentEditingParcel.setDimensiT(dimensiT);
-                currentEditingParcel.setBerat(berat);
-                currentEditingParcel.setJenis(jenis);
-                showParcelStatus("Parcel berhasil diperbarui!", false);
             }
-
-            parcelRepository.saveAll(parcels);
-            clearParcelForm();
-            loadParcelData();
-
-        } catch (NumberFormatException e) {
-            showParcelStatus("Dimensi dan berat harus berupa angka!", true);
-        } catch (Exception e) {
-            showParcelStatus("Terjadi kesalahan: " + e.getMessage(), true);
-        }
-    }
-    
-    @FXML
-    private void handleParcelCancel() {
-        clearParcelForm();
+        });
     }
     
     private void editParcel(Parcel parcel) {
@@ -772,32 +773,119 @@ public class TabbedDashboardController {
             showAlert("Parcel yang sudah registered tidak dapat diubah!");
             return;
         }
+        // Capture the original ID to update the correct repository object
+        final String originalId = parcel.getId();
 
-        currentEditingParcel = parcel;
-        parcelIdField.setText(parcel.getId());
-        parcelDimensiPField.setText(String.valueOf(parcel.getDimensiP()));
-        parcelDimensiLField.setText(String.valueOf(parcel.getDimensiL()));
-        parcelDimensiTField.setText(String.valueOf(parcel.getDimensiT()));
-        parcelBeratField.setText(String.valueOf(parcel.getBerat()));
-        parcelJenisField.setText(parcel.getJenis());
-        
-        parcelSaveButton.setText("Update");
-        showParcelStatus("Mode edit: " + parcel.getId(), false);
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Edit Parsel");
+        dialog.setHeaderText("Update Data Parsel");
+
+        Label idLabel = new Label("ID Parsel:");
+        TextField idField = new TextField(parcel.getId());
+        Label dimensiPLabel = new Label("Dimensi P (cm):");
+        TextField dimensiPField = new TextField(String.valueOf(parcel.getDimensiP()));
+        Label dimensiLLabel = new Label("Dimensi L (cm):");
+        TextField dimensiLField = new TextField(String.valueOf(parcel.getDimensiL()));
+        Label dimensiTLabel = new Label("Dimensi T (cm):");
+        TextField dimensiTField = new TextField(String.valueOf(parcel.getDimensiT()));
+        Label beratLabel = new Label("Berat (gram):");
+        TextField beratField = new TextField(String.valueOf(parcel.getBerat()));
+        Label jenisLabel = new Label("Jenis Barang:");
+        TextField jenisField = new TextField(parcel.getJenis());
+
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.add(idLabel, 0, 0);
+        grid.add(idField, 1, 0);
+        grid.add(dimensiPLabel, 0, 1);
+        grid.add(dimensiPField, 1, 1);
+        grid.add(dimensiLLabel, 0, 2);
+        grid.add(dimensiLField, 1, 2);
+        grid.add(dimensiTLabel, 0, 3);
+        grid.add(dimensiTField, 1, 3);
+        grid.add(beratLabel, 0, 4);
+        grid.add(beratField, 1, 4);
+        grid.add(jenisLabel, 0, 5);
+        grid.add(jenisField, 1, 5);
+        dialog.getDialogPane().setContent(grid);
+
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        dialog.showAndWait().ifPresent(result -> {
+            if (result == ButtonType.OK) {
+                try {
+                    String id = idField.getText().trim();
+                    String dimensiPText = dimensiPField.getText().trim();
+                    String dimensiLText = dimensiLField.getText().trim();
+                    String dimensiTText = dimensiTField.getText().trim();
+                    String beratText = beratField.getText().trim();
+                    String jenis = jenisField.getText().trim();
+
+                    if (id.isEmpty() || dimensiPText.isEmpty() || dimensiLText.isEmpty() || 
+                        dimensiTText.isEmpty() || beratText.isEmpty() || jenis.isEmpty()) {
+                        showError("Semua field harus diisi!");
+                        return;
+                    }
+
+                    int dimensiP = Integer.parseInt(dimensiPText);
+                    int dimensiL = Integer.parseInt(dimensiLText);
+                    int dimensiT = Integer.parseInt(dimensiTText);
+                    int berat = Integer.parseInt(beratText);
+
+                    if (dimensiP <= 0 || dimensiL <= 0 || dimensiT <= 0 || berat <= 0) {
+                        showError("Dimensi dan berat harus bernilai positif!");
+                        return;
+                    }
+
+                    List<Parcel> parcels = parcelRepository.findAll();
+                    // Check if new ID conflicts with existing parcels (excluding current)
+                    boolean idConflict = parcels.stream()
+                            .anyMatch(p -> !p.getId().equals(originalId) && p.getId().equalsIgnoreCase(id));
+                    if (idConflict) {
+                        showError("ID parcel sudah ada!");
+                        return;
+                    }
+                    // Find and update the repository object matching the original ID
+                    Parcel repoParcel = parcels.stream()
+                            .filter(p -> p.getId().equals(originalId))
+                            .findFirst().orElse(null);
+                    if (repoParcel == null) {
+                        showError("Parcel tidak ditemukan di repositori!");
+                        return;
+                    }
+                    // Update fields on the repository object
+                    repoParcel.setId(id);
+                    repoParcel.setDimensiP(dimensiP);
+                    repoParcel.setDimensiL(dimensiL);
+                    repoParcel.setDimensiT(dimensiT);
+                    repoParcel.setBerat(berat);
+                    repoParcel.setJenis(jenis);
+                    // Persist changes and refresh UI
+                    parcelRepository.saveAll(parcels);
+                    loadParcelData();
+                    showAlert("Parcel berhasil diperbarui!");
+
+                } catch (NumberFormatException e) {
+                    showError("Dimensi dan berat harus berupa angka!");
+                } catch (Exception e) {
+                    showError("Terjadi kesalahan: " + e.getMessage());
+                }
+            }
+        });
     }
     
     private void deleteParcel(Parcel parcel) {
         Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
         confirmation.setTitle("Konfirmasi Hapus");
         confirmation.setHeaderText("Hapus Parcel");
-        confirmation.setContentText("Apakah Anda yakin ingin menghapus parcel " + parcel.getId() + "?");
-
-        Optional<ButtonType> result = confirmation.showAndWait();
+        confirmation.setContentText("Apakah Anda yakin ingin menghapus parcel " + parcel.getId() + "?");        Optional<ButtonType> result = confirmation.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             List<Parcel> parcels = parcelRepository.findAll();
             parcels.removeIf(p -> p.getId().equals(parcel.getId()));
             parcelRepository.saveAll(parcels);
             
-            showParcelStatus("Parcel " + parcel.getId() + " berhasil dihapus!", false);
+            showAlert("Parcel " + parcel.getId() + " berhasil dihapus!");
             loadParcelData();
         }
     }
@@ -817,27 +905,9 @@ public class TabbedDashboardController {
         pengirimanSaveButton.setText("Simpan");
         pengirimanStatusLabel.setText("");
     }
-    
-    private void clearParcelForm() {
-        currentEditingParcel = null;
-        parcelIdField.clear();
-        parcelDimensiPField.clear();
-        parcelDimensiLField.clear();
-        parcelDimensiTField.clear();
-        parcelBeratField.clear();
-        parcelJenisField.clear();
-        parcelSaveButton.setText("Simpan");
-        parcelStatusLabel.setText("");
-    }
-    
-    private void showPengirimanStatus(String message, boolean isError) {
+      private void showPengirimanStatus(String message, boolean isError) {
         pengirimanStatusLabel.setText(message);
         pengirimanStatusLabel.setTextFill(isError ? javafx.scene.paint.Color.RED : javafx.scene.paint.Color.GREEN);
-    }
-    
-    private void showParcelStatus(String message, boolean isError) {
-        parcelStatusLabel.setText(message);
-        parcelStatusLabel.setTextFill(isError ? javafx.scene.paint.Color.RED : javafx.scene.paint.Color.GREEN);
     }
 
     private void showAlert(String message) {

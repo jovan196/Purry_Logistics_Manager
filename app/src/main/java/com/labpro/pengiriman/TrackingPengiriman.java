@@ -7,6 +7,10 @@ public class TrackingPengiriman {
     private String idPengiriman;
     private LocalDateTime timestamp;
     private String deskripsiStatus;
+    private String lokasi;
+
+    // Default constructor for Jackson deserialization
+    public TrackingPengiriman() { }
 
     // Constructor
     public TrackingPengiriman(String idLog, String idPengiriman, LocalDateTime timestamp, String deskripsiStatus, String lokasi) {
@@ -14,9 +18,12 @@ public class TrackingPengiriman {
         this.idPengiriman = idPengiriman;
         this.timestamp = timestamp;
         this.deskripsiStatus = deskripsiStatus;
+        this.lokasi = lokasi;
     }
 
     // Getters dan Setters
+    public String getLokasi() { return lokasi; }
+    public void setLokasi(String lokasi) { this.lokasi = lokasi; }
     public String getIdLog() { return idLog; }
     public void setIdLog(String idLog) { this.idLog = idLog; }
 

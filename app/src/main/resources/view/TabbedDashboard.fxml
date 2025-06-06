@@ -117,64 +117,29 @@
                </VBox>
             </ScrollPane>
          </Tab>
-         
-         <!-- PARCEL TAB -->
+           <!-- PARCEL TAB -->
          <Tab fx:id="parcelTab" text="📋 Parsel">
             <ScrollPane fitToWidth="true" fitToHeight="true">
                <VBox spacing="15" style="-fx-padding: 15;">
                   
-                  <!-- Form Section -->
-                  <VBox spacing="10" style="-fx-border-color: #dee2e6; -fx-border-radius: 5; -fx-padding: 15; -fx-background-color: #f8f9fa;">
-                     <Label text="📝 Form Parsel" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
-                     
-                     <GridPane hgap="10" vgap="10">
-                        <columnConstraints>
-                           <ColumnConstraints minWidth="120" />
-                           <ColumnConstraints minWidth="200" />
-                           <ColumnConstraints minWidth="120" />
-                           <ColumnConstraints minWidth="200" />
-                        </columnConstraints>
-                        
-                        <Label text="ID Parsel:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                        <TextField fx:id="parcelIdField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                        
-                        <Label text="Jenis:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-                        <TextField fx:id="parcelJenisField" GridPane.columnIndex="3" GridPane.rowIndex="0" />
-                        
-                        <Label text="Dimensi P (cm):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                        <TextField fx:id="parcelDimensiPField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        
-                        <Label text="Dimensi L (cm):" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                        <TextField fx:id="parcelDimensiLField" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-                        
-                        <Label text="Dimensi T (cm):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                        <TextField fx:id="parcelDimensiTField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        
-                        <Label text="Berat (gram):" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-                        <TextField fx:id="parcelBeratField" GridPane.columnIndex="3" GridPane.rowIndex="2" />
-                     </GridPane>
-                     
-                     <HBox spacing="10" alignment="CENTER_LEFT">
-                        <Button fx:id="parcelSaveButton" text="💾 Simpan" onAction="#handleParcelSave" style="-fx-background-color: #28a745; -fx-text-fill: white;" />
-                        <Button text="❌ Cancel" onAction="#handleParcelCancel" style="-fx-background-color: #6c757d; -fx-text-fill: white;" />
-                        <Label fx:id="parcelStatusLabel" />
-                     </HBox>
-                  </VBox>
+                  <!-- Header with buttons -->
+                  <HBox spacing="10" alignment="CENTER_LEFT">
+                     <Label text="📦 Daftar Parsel" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                     <Region HBox.hgrow="ALWAYS"/>
+                     <Button text="➕ Tambah Parsel" onAction="#handleAddParcel" style="-fx-background-color: #28a745; -fx-text-fill: white;" />
+                  </HBox>
                   
                   <!-- Table Section -->
-                  <VBox spacing="10">
-                     <Label text="📦 Daftar Parsel" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
-                     <TableView fx:id="parcelTable" prefHeight="400">
-                        <columns>
-                           <TableColumn fx:id="parcelIdColumn" text="ID" prefWidth="120" />
-                           <TableColumn fx:id="parcelDimensiColumn" text="Dimensi (P×L×T)" prefWidth="150" />
-                           <TableColumn fx:id="parcelBeratColumn" text="Berat (g)" prefWidth="100" />
-                           <TableColumn fx:id="parcelJenisColumn" text="Jenis" prefWidth="150" />
-                           <TableColumn fx:id="parcelStatusColumn" text="Status" prefWidth="120" />
-                           <TableColumn fx:id="parcelActionColumn" text="Aksi" prefWidth="160" />
-                        </columns>
-                     </TableView>
-                  </VBox>
+                  <TableView fx:id="parcelTable" prefHeight="600">
+                     <columns>
+                        <TableColumn fx:id="parcelIdColumn" text="ID" prefWidth="120" />
+                        <TableColumn fx:id="parcelDimensiColumn" text="Dimensi (P×L×T)" prefWidth="150" />
+                        <TableColumn fx:id="parcelBeratColumn" text="Berat (g)" prefWidth="100" />
+                        <TableColumn fx:id="parcelJenisColumn" text="Jenis" prefWidth="150" />
+                        <TableColumn fx:id="parcelStatusColumn" text="Status" prefWidth="120" />
+                        <TableColumn fx:id="parcelActionColumn" text="Aksi" prefWidth="160" />
+                     </columns>
+                  </TableView>
                </VBox>
             </ScrollPane>
          </Tab>

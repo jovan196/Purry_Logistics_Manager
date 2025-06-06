@@ -1,8 +1,5 @@
 package com.labpro.datastore;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -11,10 +8,16 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+
 public class JSONDataStoreAdapter implements DataStoreAdapter {
     private final ObjectMapper objectMapper = new ObjectMapper();
     public JSONDataStoreAdapter() {
+        // Register JavaTime module and configure to ignore unknown properties
         objectMapper.registerModule(new JavaTimeModule());
+        objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
     }
     @Override
     public <T> void saveList(String path, List<T> data, Class<T[]> clazz) {
