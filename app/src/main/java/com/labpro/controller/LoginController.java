@@ -8,17 +8,32 @@ import com.labpro.repository.CourierRepository;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class LoginController {
 
     @FXML
     private TextField nameField;
 
+    @FXML
+    private ImageView logoImageView;  // Tambahan untuk ImageView
+
     private CourierRepository courierRepository;
 
     public LoginController() {
         // Init repository saat controller dibuat
         this.courierRepository = new CourierRepository("data/courier.json", new JSONDataStoreAdapter());
+    }
+
+    @FXML
+    public void initialize() {
+        try {
+            Image logoImage = new Image(getClass().getResourceAsStream("/assets/Perry.png"));
+            logoImageView.setImage(logoImage);
+        } catch (Exception e) {
+            System.out.println("Logo image not found.");
+        }
     }
 
     @FXML
@@ -55,5 +70,4 @@ public class LoginController {
         alert.setContentText(message);
         alert.showAndWait();
     }
-
 }

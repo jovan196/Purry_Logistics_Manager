@@ -7,13 +7,14 @@ import com.labpro.datastore.JSONDataStoreAdapter;
 import com.labpro.pengiriman.Pengiriman;
 import com.labpro.pengiriman.StatusPengiriman;
 import com.labpro.repository.PengirimanRepository;
+import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.layout.HBox;
+import com.labpro.clock.Clock;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -25,8 +26,10 @@ public class CourierDashboardController {
     @FXML private TableColumn<Pengiriman, String> telpColumn;
     @FXML private TableColumn<Pengiriman, String> tujuanColumn;
     @FXML private TableColumn<Pengiriman, StatusPengiriman> statusColumn;
+    @FXML private Label clockLabel;
 
     private PengirimanRepository pengirimanRepository;
+    private Clock clock;
 
     @FXML
     public void initialize() {
@@ -89,6 +92,9 @@ public class CourierDashboardController {
             }
         });
         loadPengirimanForCourier();
+
+        Clock.getInstance().addListener(() -> Platform.runLater(() -> clockLabel.setText(Clock.getInstance().getCurrentTime())));
+        clockLabel.setText(Clock.getInstance().getCurrentTime());
     }
 
     private void loadPengirimanForCourier() {
