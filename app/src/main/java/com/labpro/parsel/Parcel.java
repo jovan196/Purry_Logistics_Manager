@@ -61,8 +61,6 @@ public class Parcel {
     public void markAsRegistered() {
         this.registered = true;
     }
-
-    // Cek status parsel
     public Boolean isRegistered() {
         return registered;
     }

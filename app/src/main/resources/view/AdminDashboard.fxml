@@ -8,6 +8,4 @@
     <Label text="Admin Dashboard 👨‍💼" style="-fx-font-size: 18px;"/>
     <Button text="See Profile" onAction="#goToProfile"/>
     <Button text="Shipment Management" onAction="#goToShipment"/>
-    <Button text="Shipment Tracker" onAction="#goToShipmentTracker"/>
-
 </VBox>

@@ -16,7 +16,6 @@ public class SceneController {
         try {
             Parent root = FXMLLoader.load(SceneController.class.getResource(fxmlPath));
 
-            // Buat tiap scene baru dengan ukuran mengikuti stage saat ini
             Scene scene = new Scene(root, mainStage.getWidth(), mainStage.getHeight());
 
             mainStage.setScene(scene);

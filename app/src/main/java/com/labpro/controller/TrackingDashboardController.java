@@ -1,6 +1,8 @@
 package com.labpro.controller;
 
-import com.labpro.auth.Courier;
+import com.labpro.courier.Courier;
+import com.labpro.datastore.JSONDataStoreAdapter;
+import com.labpro.repository.CourierRepository; 
 import com.labpro.pengiriman.LogStatus;
 import com.labpro.pengiriman.Pengiriman;
 import com.labpro.parsel.Parcel;
@@ -9,6 +11,7 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -29,44 +32,57 @@ public class TrackingDashboardController implements Initializable {
     @FXML private TableView<Parcel> parcelTable;
     @FXML private TableColumn<Parcel, String> parcelIdColumn;
     @FXML private TableColumn<Parcel, String> itemTypeColumn;
-
     @FXML private TableColumn<Parcel, String> dimensionColumn; 
     @FXML private TableColumn<Parcel, String> weightColumn;
-
 
     @FXML private TableView<LogStatus> logTable;
     @FXML private TableColumn<LogStatus, LocalDateTime> datetimeColumn;
     @FXML private TableColumn<LogStatus, Pengiriman.StatusPengiriman> logStatusColumn;
     @FXML private TableColumn<LogStatus, String> messageColumn;
 
-    private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy HH:mm:ss");
+    private CourierRepository courierRepository; 
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        this.courierRepository = new CourierRepository("data/courier.json", new JSONDataStoreAdapter()); 
+
+        // tabel parsel
         parcelIdColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         itemTypeColumn.setCellValueFactory(new PropertyValueFactory<>("jenisBarang"));
-
         dimensionColumn.setCellValueFactory(new PropertyValueFactory<>("dimensi")); 
         weightColumn.setCellValueFactory(new PropertyValueFactory<>("berat"));
 
+        // tabel logstatus
         datetimeColumn.setCellValueFactory(new PropertyValueFactory<>("timestamp"));
         logStatusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         messageColumn.setCellValueFactory(new PropertyValueFactory<>("message"));
+
+        final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMM uuuu, HH:mm:ss");
+        datetimeColumn.setCellFactory(column -> new TableCell<LogStatus, LocalDateTime>() {
+            @Override
+            protected void updateItem(LocalDateTime item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : formatter.format(item));
+            }
+        });
     }
 
     public void loadShipmentData(Pengiriman shipment) {
         if (shipment == null) {
-            System.err.println("Data pengiriman tidak valid (null).");
+            System.err.println("Data pengiriman tidak valid (null) di TrackingDashboard.");
             return;
         }
 
+        // Set info dasar
         trackingTitleLabel.setText("Tracking Pengiriman: " + shipment.getIdPengiriman());
-        statusLabel.setText(shipment.getStatus().toString());
+        statusLabel.setText(shipment.getStatus().toString().replace("_", " "));
         senderLabel.setText(shipment.getNamaPengirim() + " / " + shipment.getNoTelpPengirim());
         receiverLabel.setText(shipment.getNamaPenerima() + " / " + shipment.getNoTelpPenerima());
 
-        if (shipment.getNamaPengirim() != null) {
-            courierLabel.setText(shipment.getNamaPengirim());
+        String idKurir = shipment.getIdCourier();
+        if (idKurir != null && !idKurir.isEmpty()) {
+            Courier courier = courierRepository.findById(idKurir);
+            courierLabel.setText(courier.getName());
         } else {
             courierLabel.setText("- Belum Ditetapkan -");
         }

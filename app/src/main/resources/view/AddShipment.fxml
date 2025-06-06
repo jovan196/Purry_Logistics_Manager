@@ -23,39 +23,53 @@
                 <Font name="System Bold" size="18.0" />
             </font>
         </Label>
+
+        <HBox alignment="CENTER" spacing="20" style="-fx-background-color: #f0f0f0; -fx-padding: 8; -fx-background-radius: 5;">
+            <children>
+                <Label text="ID Pengiriman:" style="-fx-font-weight: bold;" />
+                <Label fx:id="idLabel" text="-" />
+                <Label text="Nomor Resi:" style="-fx-font-weight: bold;">
+                    <HBox.margin>
+                        <Insets left="20.0" />
+                    </HBox.margin>
+                </Label>
+                <Label fx:id="resiLabel" text="-" />
+            </children>
+            <VBox.margin>
+                <Insets top="5.0" bottom="10.0" />
+            </VBox.margin>
+        </HBox>
         
-        <GridPane hgap="10.0" vgap="15.0"> <columnConstraints>
+        <GridPane hgap="10.0" vgap="15.0">
+            <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="120.0" />
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
             </columnConstraints>
             <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" /> <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" /> <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" /> <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" /> <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" /> <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" /> <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" /> <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" /> <RowConstraints minHeight="10.0" vgrow="SOMETIMES" /> </rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" /> <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" /> <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" /> <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" /> <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" /> <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" /> <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" /> <RowConstraints minHeight="10.0" vgrow="SOMETIMES" /> </rowConstraints>
             <children>
-                <Label text="ID Pengiriman" />
-                <TextField fx:id="idField" GridPane.columnIndex="1" />
+                <Label text="Tujuan" GridPane.rowIndex="0" />
+                <TextField fx:id="tujuan" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                <Label text="No. Resi" GridPane.rowIndex="1" />
-                <TextField fx:id="resiField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Nama Pengirim" GridPane.rowIndex="1" />
+                <TextField fx:id="namaPengirim" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-                <Label text="Tujuan" GridPane.rowIndex="2" />
-                <TextField fx:id="tujuanField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="No. Telp Pengirim" GridPane.rowIndex="2" />
+                <TextField fx:id="telpPengirim" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-                <Label text="Nama Pengirim" GridPane.rowIndex="3" />
-                <TextField fx:id="namaPengirimField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Label text="Nama Penerima" GridPane.rowIndex="3" />
+                <TextField fx:id="namaPenerima" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
-                <Label text="No. Telp Pengirim" GridPane.rowIndex="4" />
-                <TextField fx:id="telpPengirimField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                <Label text="No. Telp Penerima" GridPane.rowIndex="4" />
+                <TextField fx:id="telpPenerima" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
-                <Label text="Nama Penerima" GridPane.rowIndex="5" />
-                <TextField fx:id="namaPenerimaField" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                <Label text="ID Kurir" GridPane.rowIndex="5" />
+                <TextField fx:id="idCourier" promptText="Contoh: C01" GridPane.columnIndex="1" GridPane.rowIndex="5" />
 
-                <Label text="No. Telp Penerima" GridPane.rowIndex="6" />
-                <TextField fx:id="telpPenerimaField" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-
-                <Label text="Tipe Pengiriman" GridPane.rowIndex="7" />
-                <ComboBox fx:id="tipePengirimanComboBox" promptText="Pilih Tipe" prefWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                <Label text="Tipe Pengiriman" GridPane.rowIndex="6" />
+                <ComboBox fx:id="tipePengirimanComboBox" promptText="Pilih Tipe" prefWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                 
-                <VBox fx:id="customsInfoBox" spacing="10" visible="false" managed="false" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="8">
+                <VBox fx:id="customsInfoBox" spacing="10" visible="false" managed="false" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="7">
                     <children>
                         <Label text="Informasi Bea Cukai (Internasional)" style="-fx-font-weight: bold; -fx-padding: 10 0 0 0;"/>
                         <GridPane hgap="10" vgap="10">
@@ -69,17 +83,18 @@
                             </rowConstraints>
                             <children>
                                 <Label text="Kode Pajak" />
-                                <TextField fx:id="kodePajakField" GridPane.columnIndex="1" />
+                                <TextField fx:id="kodePajak" GridPane.columnIndex="1" />
                                 <Label text="Dokumen Pajak (PDF)" GridPane.rowIndex="1" />
                                 <HBox spacing="5" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                                    <TextField fx:id="pathDokumenPdfField" HBox.hgrow="ALWAYS" editable="false" promptText="Path ke file PDF"/>
+                                    <TextField fx:id="pathDokumenPdf" HBox.hgrow="ALWAYS" editable="false" promptText="Path ke file PDF"/>
                                     <Button text="Pilih File..." onAction="#handlePilihDokumenPajak"/>
                                 </HBox>
                             </children>
                         </GridPane>
                     </children>
                     <GridPane.margin>
-                        <Insets top="15.0" bottom="5.0"/> </GridPane.margin>
+                        <Insets top="15.0" bottom="5.0"/>
+                    </GridPane.margin>
                 </VBox>
             </children>
         </GridPane>

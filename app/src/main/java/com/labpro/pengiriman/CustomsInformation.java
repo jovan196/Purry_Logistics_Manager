@@ -8,6 +8,9 @@ public class CustomsInformation {
         this.kodePajak = kodePajak;
         this.pathDokumenPdf = pathDokumenPdf;
     }
+    
+    public CustomsInformation() {
+    }
 
     public String getKodePajak() {
         return kodePajak;

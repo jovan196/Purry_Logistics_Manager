@@ -1,0 +1,20 @@
+[ {
+  "idPengiriman" : "PK-20250606-001",
+  "nomorResi" : "OWCA-PK-20250606-001",
+  "tujuan" : "US",
+  "status" : "MENUNGGU_KONFIRMASI",
+  "tanggalDibuat" : "2025-06-06T19:10:15.755233451",
+  "tanggalDiperbarui" : null,
+  "namaPengirim" : "JKW",
+  "noTelpPengirim" : "89896797692",
+  "namaPenerima" : "DADSF",
+  "noTelpPenerima" : "45324344235",
+  "daftarParsel" : [ ],
+  "logStatus" : [ {
+    "timestamp" : "2025-06-06T19:10:15.755233451",
+    "status" : "MENUNGGU_KONFIRMASI",
+    "message" : "Pengiriman dibuat. Menunggu konfirmasi kurir."
+  } ],
+  "tipe" : "DOMESTIK",
+  "idCourier" : "C02"
+}]

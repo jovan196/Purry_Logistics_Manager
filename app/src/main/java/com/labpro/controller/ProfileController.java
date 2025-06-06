@@ -1,60 +1,28 @@
 package com.labpro.controller;
 
 import com.labpro.auth.*;
-import com.labpro.repository.CourierRepository;
+import com.labpro.courier.Courier;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.layout.VBox;
 
 public class ProfileController {
 
     @FXML private Label nameLabel;
-    @FXML private VBox adminSection;
-    @FXML private TextField newCourierNameField;
-    @FXML private TextField loginCourierField;
-    @FXML private Label errorLabel;
-
-    private final CourierRepository courierRepo = new CourierRepository();
+    @FXML private Label genderLabel;
+    @FXML private Label birthDateLabel;
 
     @FXML
     public void initialize() {
-        User currentUser = SessionManager.getCurrentUser();
-        nameLabel.setText("Nama: " + currentUser.getUsername());
-
-        // Hanya tampilkan admin section jika role-nya ADMIN
-        adminSection.setVisible(SessionManager.isAdmin());
-    }
-
-    @FXML
-    private void handleLogout() {
-        SessionManager.logout();
-        SceneController.switchTo("/view/LoginView.fxml");
-    }
-
-    @FXML
-    private void handleCreateCourier() {
-        String name = newCourierNameField.getText().trim();
-        if (name.length() < 3) {
-            errorLabel.setText("Nama kurir harus minimal 3 karakter");
-            return;
-        }
-        if (courierRepo.findByName(name) != null) {
-            errorLabel.setText("Kurir dengan nama ini sudah ada");
-            return;
-        }
-        courierRepo.addCourier(new Courier(name));
-        errorLabel.setText("Kurir berhasil dibuat");
-    }
-
-    @FXML
-    private void handleLoginAsCourier() {
-        String name = loginCourierField.getText().trim();
-        Courier courier = courierRepo.findByName(name);
-        if (courier != null) {
-            SessionManager.login(courier);
-            SceneController.switchTo("/view/CourierDashboard.fxml");
-        } else {
-            errorLabel.setText("Kurir tidak ditemukan");
+        if (SessionManager.getCurrentUser() instanceof UserCourier) {
+            UserCourier userCourier = (UserCourier) SessionManager.getCurrentUser();
+            Courier courier = userCourier.getCourier();
+            nameLabel.setText(courier.getName());
+            genderLabel.setText(courier.getGender().name());
+            birthDateLabel.setText(courier.getBirthDate().toString());
+        } else if (SessionManager.isAdmin()) {
+            nameLabel.setText("ADMIN");
+            genderLabel.setText("-");
+            birthDateLabel.setText("-");
         }
     }
 
@@ -65,6 +33,12 @@ public class ProfileController {
         } else {
             SceneController.switchTo("/view/CourierDashboard.fxml");
         }
-
     }
+
+    @FXML
+    private void handleLogout() {
+        SessionManager.logout();
+        SceneController.switchTo("/view/LoginView.fxml");
+    }
+
 }

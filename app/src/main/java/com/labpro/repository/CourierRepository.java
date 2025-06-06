@@ -1,28 +1,24 @@
 package com.labpro.repository;
 
-import com.labpro.auth.Courier;
+import com.labpro.courier.Courier; 
+import com.labpro.datastore.DataStoreAdapter;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
-public class CourierRepository {
+public class CourierRepository extends GenericRepository<Courier> {
+    public CourierRepository(String pathToFile, DataStoreAdapter dataStoreAdapter) {
+        super(pathToFile, Courier[].class, dataStoreAdapter);
+    }
 
     public Courier findByName(String name) {
-        return couriers.stream()
-                .filter(c -> c.getUsername().equalsIgnoreCase(name))
+        return findAll().stream()
+                .filter(c -> c.getName().equalsIgnoreCase(name))
                 .findFirst()
                 .orElse(null);
     }
 
-    private final List<Courier> couriers = new ArrayList<>(Arrays.asList(
-            new Courier("Perry"),
-            new Courier("Carl"),
-            new Courier("Ferb")
-    ));
-
-    public void addCourier(Courier courier) {
-        couriers.add(courier);
+    public Courier findById(String id) {
+        return findAll().stream()
+                .filter(c -> c.getId() != null && c.getId().equalsIgnoreCase(id))
+                .findFirst()
+                .orElse(null);
     }
-
 }
