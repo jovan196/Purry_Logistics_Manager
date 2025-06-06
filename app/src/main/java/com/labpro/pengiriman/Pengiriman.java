@@ -77,7 +77,7 @@ public class Pengiriman {
         return tanggalDiperbarui;
     }
     public void setTanggalDiperbarui(LocalDateTime tanggalDiperbarui) {
-        this.tanggalDibuat = tanggalDiperbarui;
+        this.tanggalDiperbarui = tanggalDiperbarui;
     }
     public String getNamaPengirim() {
         return namaPengirim;

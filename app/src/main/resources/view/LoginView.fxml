@@ -3,19 +3,22 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
 
 <VBox spacing="20" alignment="CENTER" xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml" fx:controller="com.labpro.controller.LoginController">
-    <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+   <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
 
-    <Label text="Welcome To OWCA Logistics!" style="-fx-font-size: 25px;"/>
+   <ImageView fx:id="logoImageView" fitHeight="100" fitWidth="120"/>
 
-    <Label text="Enter Username to Login"/>
+   <Label text="Welcome To OWCA Logistics!" style="-fx-font-size: 25px;"/>
 
-    <VBox spacing="10" alignment="CENTER">
-        <TextField fx:id="nameField" maxWidth="200"/>
-        <Button text="Login" onAction="#handleLogin"/>
-    </VBox>
+   <Label text="Enter Username to Login"/>
 
-    <Label fx:id="errorLabel" textFill="red"/>
+   <VBox spacing="10" alignment="CENTER">
+      <TextField fx:id="nameField" maxWidth="200"/>
+      <Button text="Login" onAction="#handleLogin" style="-fx-background-color: #007bff; -fx-text-fill: white;"/>
+   </VBox>
+
+   <Label fx:id="errorLabel" textFill="red"/>
 </VBox>

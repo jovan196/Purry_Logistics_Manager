@@ -2,25 +2,60 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.VBox?>
-
 <?import javafx.scene.layout.HBox?>
-<VBox spacing="20" alignment="CENTER" xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml" fx:controller="com.labpro.controller.CourierDashboardController">
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.StackPane?>
 
-    <Label text="Courier Dashboard 🧢" style="-fx-font-size: 18px;" />
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.labpro.controller.CourierDashboardController"
+      spacing="20"
+      alignment="CENTER"
+      style="-fx-background-color: #f9f9f9;"
+      maxWidth="900"
+      prefWidth="900">
 
-    <TableView fx:id="pengirimanTable" prefWidth="600">
-        <columns>
-            <TableColumn fx:id="idColumn" text="ID" prefWidth="350"/>
-            <TableColumn fx:id="tujuanColumn" text="Tujuan" prefWidth="350"/>
-            <TableColumn fx:id="statusColumn" text="Status" prefWidth="350"/>
-        </columns>
-    </TableView>
+    <padding>
+        <Insets top="20" right="30" bottom="20" left="30"/>
+    </padding>
 
-    <Button text="Update Status" onAction="#handleUpdateStatus"/>
-    <Separator />
-    <HBox spacing="10" alignment="CENTER">
-        <Button text="See Profile" onAction="#goToProfile"/>
+    <HBox alignment="TOP_RIGHT" prefWidth="900">
+        <Button text="See Profile" onAction="#goToProfile" style="-fx-background-color: #007BFF; -fx-text-fill: white;"/>
     </HBox>
+
+    <Label text="Courier Dashboard 🧢" style="-fx-font-size: 20px;" />
+    <Label fx:id="clockLabel" text="00::00::00" style="-fx-font-size: 16px; -fx-text-fill: #007bff;"/>
+
+    <Separator/>
+    <Label text="On Going Shipments" style="-fx-font-size: 13px;" />
+
+    <StackPane style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8;">
+        <TableView fx:id="pengirimanTable"
+                   prefWidth="900"
+                   style="-fx-background-color: transparent;">
+            <columns>
+                <TableColumn fx:id="idColumn" text="No. Resi" />
+                <TableColumn fx:id="penerimaColumn" text="Nama Penerima" />
+                <TableColumn fx:id="telpColumn" text="No. Telp" />
+                <TableColumn fx:id="tujuanColumn" text="Tujuan" />
+                <TableColumn fx:id="statusColumn" text="Status" />
+            </columns>
+        </TableView>
+    </StackPane>
+
+    <Separator/>
+    <Label text="Available Shipments" style="-fx-font-size: 13px;" />
+
+    <StackPane style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8;">
+        <TableView fx:id="availableTable" prefWidth="900" style="-fx-background-color: transparent;">
+            <columns>
+                <TableColumn fx:id="idAvailableColumn" text="No. Resi"/>
+                <TableColumn fx:id="penerimaAvailableColumn" text="Nama Penerima"/>
+                <TableColumn fx:id="telpAvailableColumn" text="No. Telp"/>
+                <TableColumn fx:id="tujuanAvailableColumn" text="Tujuan"/>
+                <TableColumn fx:id="actionAvailableColumn" text="Aksi"/>
+            </columns>
+        </TableView>
+    </StackPane>
 
 </VBox>
