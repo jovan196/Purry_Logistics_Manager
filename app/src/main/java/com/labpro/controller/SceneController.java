@@ -11,6 +11,10 @@ public class SceneController {
     public static void setStage(Stage stage) {
         mainStage = stage;
     }
+    
+    public static void setPrimaryStage(Stage stage) {
+        mainStage = stage;
+    }
 
     public static void switchTo(String fxmlPath) {
         try {
@@ -23,5 +27,9 @@ public class SceneController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+    
+    public static Stage getPrimaryStage() {
+        return mainStage;
     }
 }
