@@ -1,1 +1,33 @@
-[{"id":"123","dimensiP":20,"dimensiL":30,"dimensiT":40,"berat":50,"jenis":"Baju","registered":false},{"id":"4213","dimensiP":123,"dimensiL":52,"dimensiT":552,"berat":199,"jenis":"Baju","registered":false},{"id":"5362","dimensiP":35,"dimensiL":64,"dimensiT":120,"berat":578,"jenis":"Kulkas","registered":false}]
+[ {
+  "id" : "123",
+  "dimensiP" : 20,
+  "dimensiL" : 30,
+  "dimensiT" : 40,
+  "berat" : 50,
+  "jenis" : "Baju",
+  "registered" : false
+}, {
+  "id" : "4213",
+  "dimensiP" : 123,
+  "dimensiL" : 52,
+  "dimensiT" : 552,
+  "berat" : 199,
+  "jenis" : "Baju",
+  "registered" : false
+}, {
+  "id" : "5362",
+  "dimensiP" : 35,
+  "dimensiL" : 64,
+  "dimensiT" : 120,
+  "berat" : 578,
+  "jenis" : "Kulkas",
+  "registered" : false
+}, {
+  "id" : "ad",
+  "dimensiP" : 100,
+  "dimensiL" : 123,
+  "dimensiT" : 23,
+  "berat" : 123,
+  "jenis" : "asd",
+  "registered" : false
+} ]

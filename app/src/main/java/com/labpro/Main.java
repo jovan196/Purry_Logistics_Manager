@@ -14,7 +14,7 @@ public class Main {
         String dataPath = "data/courier.json";
         String dataPath2 = "data/pengiriman.json";
         CourierRepository courierRepository = new CourierRepository(dataPath, new JSONDataStoreAdapter());
-        PengirimanRepository pengirimanRepository = new PengirimanRepository(dataPath2, new JSONDataStoreAdapter());
+        PengirimanRepository pengirimanRepository = PengirimanRepository.getInstance();
 
         // Load existing data (COURIER)
         List<Courier> couriers = courierRepository.findAll();

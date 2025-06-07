@@ -14,10 +14,10 @@ public class PengirimanInternasional extends Pengiriman {
     private CustomsInformation customsInfo;
 
     public PengirimanInternasional(String tujuan, String namaPengirim, String noTelpPengirim,
-                                   String namaPenerima, String noTelpPenerima, 
+                                   String namaPenerima, String noTelpPenerima,
                                    CustomsInformation customsInfo) {
 
-        super(tujuan, namaPengirim, noTelpPengirim, namaPenerima, noTelpPenerima);
+        super(tujuan, namaPengirim, noTelpPengirim, namaPenerima, noTelpPenerima, TipePengiriman.INTERNASIONAL);
         
         if (customsInfo == null) {
             throw new IllegalArgumentException("Informasi bea cukai tidak boleh kosong.");

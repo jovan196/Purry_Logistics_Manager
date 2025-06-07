@@ -1,1 +1,59 @@
-[{"idPengiriman":null,"nomorResi":null,"tujuan":"AA","tipe":null,"status":"MENUNGGU_KONFIRMASI","tanggalDibuat":[2025,6,7,20,17,13,928760804],"tanggalDiperbarui":[2025,6,7,20,17,13,928853816],"namaPengirim":"SDD","noTelpPengirim":"9182482","namaPenerima":"SA","noTelpPenerima":"123143","daftarParsel":[{"id":"123","dimensiP":20,"dimensiL":30,"dimensiT":40,"berat":50,"jenis":"Baju","registered":true}],"logStatus":[],"idCourier":null}]
+[ {
+  "idPengiriman" : "17493097343930",
+  "nomorResi" : "JTN-17493097343930",
+  "tujuan" : "US",
+  "tipe" : "DOMESTIK",
+  "status" : "MENUNGGU_KONFIRMASI",
+  "tanggalDibuat" : "2025-06-07T22:22:14.393194619",
+  "tanggalDiperbarui" : "2025-06-07T22:22:48.174362258",
+  "namaPengirim" : "JKWi",
+  "noTelpPengirim" : "087868762786",
+  "namaPenerima" : "P Diddy",
+  "noTelpPenerima" : "089379873287",
+  "daftarParsel" : [ {
+    "id" : "123",
+    "dimensiP" : 20,
+    "dimensiL" : 30,
+    "dimensiT" : 40,
+    "berat" : 50,
+    "jenis" : "Baju",
+    "registered" : true
+  } ],
+  "logStatus" : [ ],
+  "idCourier" : "C01"
+}, {
+  "idPengiriman" : "17493106724260",
+  "nomorResi" : "JTN-17493106724260",
+  "tujuan" : "adfnasf",
+  "tipe" : "DOMESTIK",
+  "status" : "MENUNGGU_KONFIRMASI",
+  "tanggalDibuat" : "2025-06-07T22:37:52.42640403",
+  "tanggalDiperbarui" : "2025-06-07T22:37:52.434808509",
+  "namaPengirim" : "fsfadsfs",
+  "noTelpPengirim" : "435325353253",
+  "namaPenerima" : "adfasfsddf",
+  "noTelpPenerima" : "435235353544",
+  "daftarParsel" : [ {
+    "id" : "4213",
+    "dimensiP" : 123,
+    "dimensiL" : 52,
+    "dimensiT" : 552,
+    "berat" : 199,
+    "jenis" : "Baju",
+    "registered" : true
+  }, {
+    "id" : "5362",
+    "dimensiP" : 35,
+    "dimensiL" : 64,
+    "dimensiT" : 120,
+    "berat" : 578,
+    "jenis" : "Kulkas",
+    "registered" : true
+  } ],
+  "logStatus" : [ {
+    "timestamp" : "2025-06-07T22:37:52.42640403",
+    "status" : "MENUNGGU_KONFIRMASI",
+    "message" : "Pengiriman berhasil dibuat dan menunggu konfirmasi dari admin."
+  } ],
+  "idCourier" : "C02"
+} ]

@@ -47,8 +47,7 @@ public class AnalyticsWidgetFactory {
             protected VBox call() throws Exception {                try {
                     ParcelRepository parcelRepo = new ParcelRepository("data/parsel.json", 
                         DataStoreFactory.createAdapter());
-                    PengirimanRepository pengirimanRepo = new PengirimanRepository("data/pengiriman.json", 
-                        DataStoreFactory.createAdapter());
+                    PengirimanRepository pengirimanRepo = PengirimanRepository.getInstance();
                     
                     List<Parcel> parcels = parcelRepo.findAll();
                     List<Pengiriman> pengiriman = pengirimanRepo.findAll();
@@ -158,8 +157,7 @@ public class AnalyticsWidgetFactory {
         
         // Load chart asynchronously
         loadChartAsync(container, () -> {            try {
-                PengirimanRepository pengirimanRepo = new PengirimanRepository("data/pengiriman.json", 
-                    DataStoreFactory.createAdapter());
+                PengirimanRepository pengirimanRepo = PengirimanRepository.getInstance();
                 List<Pengiriman> pengiriman = pengirimanRepo.findAll();
                 
                 if (pengiriman.isEmpty()) {
