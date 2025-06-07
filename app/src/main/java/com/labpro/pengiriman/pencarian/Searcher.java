@@ -22,14 +22,29 @@ public class Searcher<T extends Pengiriman> implements ShipmentSearcher<T> {
                     boolean match = true;
 
                     if (criteria.getId() != null && !criteria.getId().isEmpty()) {
-                        match &= shipment.getIdPengiriman().toLowerCase().contains(criteria.getId().toLowerCase());
+                        match &= shipment.getIdPengiriman().toLowerCase()
+                                .contains(criteria.getId().toLowerCase());
                     }
+
                     if (criteria.getStatus() != null) {
                         match &= shipment.getStatus() == criteria.getStatus();
                     }
-                    if (criteria.getTipe() != null) {
-                        match &= shipment.getTipe() == criteria.getTipe();
+
+                    if (criteria.getTipe() != null && !"All".equalsIgnoreCase(criteria.getTipe())) {
+                        match &= shipment.getTipe().equalsIgnoreCase(criteria.getTipe());
                     }
+
+                    if (criteria.getTujuan() != null && !criteria.getTujuan().isEmpty()) {
+                        match &= shipment.getTujuan().toLowerCase()
+                                .contains(criteria.getTujuan().toLowerCase());
+                    }
+
+
+//                    if (criteria.getCatatan() != null && !criteria.getCatatan().isEmpty()) {
+//                        match &= shipment.getCatatan().toLowerCase()
+//                                .contains(criteria.getCatatan().toLowerCase());
+//                    }
+
 
                     return match;
                 })
