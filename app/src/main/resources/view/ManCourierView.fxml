@@ -1,47 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.layout.StackPane?>
 
-<VBox xmlns="http://javafx.com/javafx"
+<VBox spacing="15" xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.labpro.controller.ManCourierController"
-      spacing="20"
-      alignment="CENTER"
-      style="-fx-background-color: #f9f9f9;"
-      maxWidth="900"
-      prefWidth="900">
+      fx:controller="com.labpro.controller.ManCourierController">
 
+    <!-- Padding luar -->
     <padding>
-        <Insets top="20" right="30" bottom="20" left="30"/>
+        <Insets top="20" left="20" right="20" bottom="20"/>
     </padding>
 
-    <Label text="Courier Management 🧢🏗️" style="-fx-font-size: 20px;" />
+    <!-- Header utama -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Courier Management 🧢🏗️" style="-fx-font-size: 20px;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Back To Dashboard" onAction="#handleGoToDashboard" style="-fx-background-color: #007BFF; -fx-text-fill: white;"/>
+    </HBox>
 
-<!--    SISTEM CRUD  -->
-<!--    ASUMSIny, create nya di bikin buttonnya yang dikanan atas-->
-<!--    yang update dan deletenya di bagian actionnya, mungkin sekalian readnya -->
-<!--    tapi update dan readnya yang dibahas lagi, mo gmn. Ngubah apaan. (masa ngubah namanya kurir adalah adminnya) -->
+    <!-- Sub-header tombol action -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Daftar Kurir" style="-fx-font-size: 16px;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Tambah Kurir" onAction="#createCourier" style="-fx-background-color: #007BFF; -fx-text-fill: white;"/>
+    </HBox>
 
-    <StackPane style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8;">
-        <TableView fx:id="TabelManagementKurir"
-                   prefWidth="900"
-                   style="-fx-background-color: transparent;">
+    <!-- Tabel utama -->
+    <StackPane style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8;"
+               VBox.vgrow="ALWAYS">
+
+        <TableView fx:id="TabelManagementKurir" prefWidth="900" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
             <columns>
-                <TableColumn fx:id="fotoprofilkurirColumn" text="FotoProfil" />
+                <TableColumn fx:id="fotoprofilkurirColumn" text="Foto Profil" />
                 <TableColumn fx:id="namakurirColumn" text="Nama" />
                 <TableColumn fx:id="genderkurirColumn" text="Gender" />
-                <TableColumn fx:id="tanggallahirColumn" text="Tanggal Kelahiran" />
+                <TableColumn fx:id="tanggallahirColumn" text="Tanggal Lahir" />
                 <TableColumn fx:id="actionColumn" text="Actions" />
             </columns>
         </TableView>
+
     </StackPane>
 
-    <HBox spacing="15" alignment="CENTER">
-        <Button text="Add New Courier" onAction="#createCourier" style="-fx-background-color: #007BFF; -fx-text-fill: white;"/>
-        <Button text="Back To Dashboard" onAction="#handleGoToDashboard" style="-fx-background-color: #007BFF; -fx-text-fill: white;"/>
-    </HBox>
 </VBox>

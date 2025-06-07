@@ -11,6 +11,7 @@ import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.stream.Collectors;
 
+import com.labpro.auth.SessionManager;
 import com.labpro.courier.Courier;
 import com.labpro.datastore.JSONDataStoreAdapter;
 import com.labpro.pengiriman.Pengiriman;
@@ -54,10 +55,7 @@ public class ShipmentDashboardController implements Initializable {
     private List<Pengiriman> masterShipmentList = new ArrayList<>();
     private List<Pengiriman> currentlyDisplayedFilteredList = new ArrayList<>();
     private final ObservableList<Pengiriman> pagedShipmentList = FXCollections.observableArrayList();
-    
-    private int currentPage = 0;
-    private final int rowsPerPage = 15;
-    private int totalPages = 1;    // --- Komponen FXML ---
+
     @FXML private TableView<Pengiriman> shipmentTable;
     @FXML private TableColumn<Pengiriman, String> idColumn;
     @FXML private TableColumn<Pengiriman, String> destinationColumn;
@@ -68,10 +66,6 @@ public class ShipmentDashboardController implements Initializable {
     @FXML private TableColumn<Pengiriman, LocalDateTime> createdDateColumn;
     @FXML private TableColumn<Pengiriman, LocalDateTime> updatedDateColumn;
     @FXML private TableColumn<Pengiriman, Void> actionsColumn;
-
-    @FXML private Label paginationLabel;
-    @FXML private Button prevButton;
-    @FXML private Button nextButton;
     
     @FXML private TextField searchField;
     @FXML private ToggleButton allFilterButton;
@@ -100,8 +94,6 @@ public class ShipmentDashboardController implements Initializable {
 
         shipmentTable.setItems(pagedShipmentList);
 
-        if (prevButton != null) prevButton.setOnAction(event -> handlePrevPage());
-        if (nextButton != null) nextButton.setOnAction(event -> handleNextPage());
         if (addShipmentButton != null) addShipmentButton.setOnAction(event -> handleNewShipment());
 
         setupSearchFilter();
@@ -353,43 +345,6 @@ public class ShipmentDashboardController implements Initializable {
                 return searchMatch && typeMatch && statusMatch;
             })
             .collect(Collectors.toList());
-
-        currentPage = 0; 
-        updateTableWithPage();
-    }
-
-    private void updateTableWithPage() {
-        int totalItems = currentlyDisplayedFilteredList.size();
-        totalPages = (int) Math.ceil((double) totalItems / rowsPerPage);
-        if (totalPages == 0) totalPages = 1;
-        
-        if (currentPage >= totalPages) currentPage = Math.max(0, totalPages - 1);
-
-        paginationLabel.setText("Halaman " + (currentPage + 1) + " dari " + totalPages);
-        prevButton.setDisable(currentPage == 0);
-        nextButton.setDisable(currentPage >= totalPages - 1 || totalItems == 0);
-
-        pagedShipmentList.clear();
-        int startIndex = currentPage * rowsPerPage;
-        int endIndex = Math.min(startIndex + rowsPerPage, totalItems);
-
-        if (startIndex < endIndex) {
-            pagedShipmentList.setAll(new ArrayList<>(currentlyDisplayedFilteredList.subList(startIndex, endIndex)));
-        }
-    }
-    
-    @FXML private void handlePrevPage() {
-        if (currentPage > 0) {
-            currentPage--;
-            updateTableWithPage();
-        }
-    }
-
-    @FXML private void handleNextPage() {
-        if (currentPage < totalPages - 1) {
-            currentPage++;
-            updateTableWithPage();
-        }
     }
 
     @FXML
@@ -485,18 +440,6 @@ public class ShipmentDashboardController implements Initializable {
             }
         }
     }
-    
-    @FXML void handleShipmentNav(ActionEvent event) { 
-        System.out.println("Navigasi ke Manajemen Pengiriman (Halaman Aktif)");
-        loadDataAndRefreshView(); 
-    }
-    @FXML void handleCourierNav(ActionEvent event) { 
-        System.out.println("Navigasi ke Manajemen Kurir");
-        SceneController.switchTo("/view/CourierDashboard.fxml"); 
-    }    @FXML void handleParcelNav(ActionEvent event) { 
-        System.out.println("Navigasi ke Manajemen Parsel");
-        SceneController.switchTo("/view/ParcelManagement.fxml"); 
-    }
 
     private Stage getSceneWindow() {
         return (Stage) shipmentTable.getScene().getWindow();
@@ -514,5 +457,14 @@ public class ShipmentDashboardController implements Initializable {
     private void handleLogout() {
         System.out.println("Logout action triggered from Admin Menu");
         SceneController.switchTo("/view/LoginView.fxml"); 
+    }
+
+    @FXML
+    private void goBack() {
+        if (SessionManager.isAdmin()) {
+            SceneController.switchTo("/view/AdminDashboard.fxml");
+        } else if (SessionManager.isCourier()) {
+            SceneController.switchTo("/view/CourierDashboard.fxml");
+        }
     }
 }

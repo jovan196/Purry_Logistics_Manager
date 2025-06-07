@@ -6,24 +6,32 @@
 
 <VBox spacing="15" xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml" fx:controller="com.labpro.controller.ParcelManagementController">
-    <padding><Insets top="20" left="20" right="20" bottom="20"/></padding>
 
-    <!-- Header -->
+    <!-- Padding luar -->
+    <padding>
+        <Insets top="20" left="20" right="20" bottom="20"/>
+    </padding>
+
+    <!-- Header atas -->
     <HBox spacing="10" alignment="CENTER_LEFT">
-        <Label text="Manajemen Parsel 📦" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <Label text="Parcel Management 📦" style="-fx-font-size: 20px;"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button text="Kembali ke Dashboard" onAction="#goBack"/>
-    </HBox>    <Separator/>    <!-- Parcel List -->
-    <VBox spacing="10">
-        <HBox spacing="10" alignment="CENTER_LEFT">
-            <Label text="Daftar Parsel" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Button text="Tambah Parsel" onAction="#handleAddParcel" 
-                    style="-fx-background-color: #28a745; -fx-text-fill: white;"/>
-            <Button text="Refresh" onAction="#refreshList"/>
-        </HBox>
+        <Button text="Back To Dashboard" onAction="#goBack" style="-fx-background-color: #007BFF; -fx-text-fill: white;"/>
+    </HBox>
 
-        <TableView fx:id="parcelTable" prefHeight="500">
+    <!-- Sub-header -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Daftar Parsel" style="-fx-font-size: 16px;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Tambah Parsel" onAction="#handleAddParcel" style="-fx-background-color: #007BFF; -fx-text-fill: white;"/>
+        <Button text="Refresh" onAction="#refreshList"/>
+    </HBox>
+
+    <!-- TableView utama -->
+    <StackPane style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8;"
+               VBox.vgrow="ALWAYS">
+
+        <TableView fx:id="parcelTable" prefWidth="900" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
             <columns>
                 <TableColumn fx:id="idColumn" text="ID Parsel" prefWidth="100"/>
                 <TableColumn fx:id="dimensiColumn" text="Dimensi (P×L×T)" prefWidth="120"/>
@@ -33,5 +41,7 @@
                 <TableColumn fx:id="actionColumn" text="Aksi" prefWidth="150"/>
             </columns>
         </TableView>
-    </VBox>
+
+    </StackPane>
+
 </VBox>

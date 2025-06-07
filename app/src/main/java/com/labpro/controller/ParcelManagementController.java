@@ -46,10 +46,13 @@ public class ParcelManagementController {
 
     @FXML
     public void initialize() {
+        parcelTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         setupTableColumns();
         loadParcels();
         updateParcelStatuses();
-    }    private void setupTableColumns() {
+    }
+
+    private void setupTableColumns() {
         idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         beratColumn.setCellValueFactory(new PropertyValueFactory<>("berat"));
         jenisColumn.setCellValueFactory(new PropertyValueFactory<>("jenis"));
