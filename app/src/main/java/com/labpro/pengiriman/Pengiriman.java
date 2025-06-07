@@ -51,7 +51,7 @@ public class Pengiriman {
         LogStatus initialLog = new LogStatus(
             this.tanggalDibuat, 
             this.status, 
-            "Pengiriman berhasil dibuat dan menunggu konfirmasi dari admin."
+            "Pengiriman berhasil dibuat dan menunggu konfirmasi."
         );
         this.addLogStatus(initialLog);
         this.idPengiriman = System.currentTimeMillis() + String.valueOf(idCounter++);
@@ -194,7 +194,9 @@ public class Pengiriman {
 
     public void addLogStatus(LogStatus status) {
         this.logStatus.add(status);
-    }    // Operasi terkait parsel
+    }
+
+    // Operasi terkait parsel
     public void tambahParsel(Parcel parsel) {
         if (parsel != null) {
             daftarParsel.add(parsel);

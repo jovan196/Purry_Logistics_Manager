@@ -24,7 +24,7 @@
     <!-- Clock -->
     <Label fx:id="clockLabel" text="00::00::00" style="-fx-font-size: 16px; -fx-text-fill: #007bff;" />
 
-    <!-- On Going Shipments -->
+    <!-- Shipments -->
     <Label text="On Going Shipments" style="-fx-font-size: 13px;" />
     <StackPane style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8;"
                VBox.vgrow="ALWAYS">
@@ -38,20 +38,4 @@
             </columns>
         </TableView>
     </StackPane>
-
-    <!-- Available Shipments -->
-    <Label text="Available Shipments" style="-fx-font-size: 13px;" />
-    <StackPane style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8;"
-               VBox.vgrow="ALWAYS">
-        <TableView fx:id="availableTable" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
-            <columns>
-                <TableColumn fx:id="idAvailableColumn" text="No. Resi"/>
-                <TableColumn fx:id="penerimaAvailableColumn" text="Nama Penerima"/>
-                <TableColumn fx:id="telpAvailableColumn" text="No. Telp"/>
-                <TableColumn fx:id="tujuanAvailableColumn" text="Tujuan"/>
-                <TableColumn fx:id="actionAvailableColumn" text="Aksi"/>
-            </columns>
-        </TableView>
-    </StackPane>
-
 </VBox>

@@ -312,9 +312,45 @@ public class ShipmentDashboardController implements Initializable {
         }
     }
 
+//    private void applyFiltersAndPaginate() {
+//        String searchText = (searchField != null && searchField.getText() != null) ? searchField.getText().toLowerCase() : "";
+//
+//        TipePengiriman selectedTypeEnum = null;
+//        if (typeFilterGroup != null) {
+//            if (domesticFilterButton != null && domesticFilterButton.isSelected()) selectedTypeEnum = TipePengiriman.DOMESTIK;
+//            else if (internationalFilterButton != null && internationalFilterButton.isSelected()) selectedTypeEnum = TipePengiriman.INTERNASIONAL;
+//        }
+//
+//        StatusPengiriman selectedStatus = (statusFilterComboBox != null) ? statusFilterComboBox.getValue() : null;
+//
+//        final TipePengiriman finalSelectedTypeEnum = selectedTypeEnum;
+//
+//        this.currentlyDisplayedFilteredList = masterShipmentList.stream()
+//            .filter(pengiriman -> {
+//                boolean searchMatch = true;
+//                if (!searchText.isEmpty()) {
+//                    searchMatch = (pengiriman.getIdPengiriman() != null && pengiriman.getIdPengiriman().toLowerCase().contains(searchText)) ||
+//                                  (pengiriman.getNomorResi() != null && pengiriman.getNomorResi().toLowerCase().contains(searchText)) ||
+//                                  (pengiriman.getTujuan() != null && pengiriman.getTujuan().toLowerCase().contains(searchText)) ||
+//                                  (pengiriman.getNamaPengirim() != null && pengiriman.getNamaPengirim().toLowerCase().contains(searchText)) ||
+//                                  (pengiriman.getNamaPenerima() != null && pengiriman.getNamaPenerima().toLowerCase().contains(searchText));
+//                }                boolean typeMatch = true;
+//                if (finalSelectedTypeEnum != null) {
+//                    typeMatch = pengiriman.getTipe() == finalSelectedTypeEnum;
+//                }
+//
+//                boolean statusMatch = true;
+//                if (selectedStatus != null) {
+//                    statusMatch = pengiriman.getStatus() == selectedStatus;
+//                }
+//                return searchMatch && typeMatch && statusMatch;
+//            })
+//            .collect(Collectors.toList());
+//    }
+
     private void applyFiltersAndPaginate() {
         String searchText = (searchField != null && searchField.getText() != null) ? searchField.getText().toLowerCase() : "";
-        
+
         TipePengiriman selectedTypeEnum = null;
         if (typeFilterGroup != null) {
             if (domesticFilterButton != null && domesticFilterButton.isSelected()) selectedTypeEnum = TipePengiriman.DOMESTIK;
@@ -322,30 +358,27 @@ public class ShipmentDashboardController implements Initializable {
         }
 
         StatusPengiriman selectedStatus = (statusFilterComboBox != null) ? statusFilterComboBox.getValue() : null;
-        
+
         final TipePengiriman finalSelectedTypeEnum = selectedTypeEnum;
 
         this.currentlyDisplayedFilteredList = masterShipmentList.stream()
-            .filter(pengiriman -> {
-                boolean searchMatch = true;
-                if (!searchText.isEmpty()) {
-                    searchMatch = (pengiriman.getIdPengiriman() != null && pengiriman.getIdPengiriman().toLowerCase().contains(searchText)) ||
-                                  (pengiriman.getNomorResi() != null && pengiriman.getNomorResi().toLowerCase().contains(searchText)) ||
-                                  (pengiriman.getTujuan() != null && pengiriman.getTujuan().toLowerCase().contains(searchText)) ||
-                                  (pengiriman.getNamaPengirim() != null && pengiriman.getNamaPengirim().toLowerCase().contains(searchText)) ||
-                                  (pengiriman.getNamaPenerima() != null && pengiriman.getNamaPenerima().toLowerCase().contains(searchText));
-                }                boolean typeMatch = true;
-                if (finalSelectedTypeEnum != null) {
-                    typeMatch = pengiriman.getTipe() == finalSelectedTypeEnum;
-                }
+                .filter(pengiriman -> {
+                    boolean searchMatch = true;
+                    if (!searchText.isEmpty()) {
+                        searchMatch = (pengiriman.getIdPengiriman() != null && pengiriman.getIdPengiriman().toLowerCase().contains(searchText)) ||
+                                (pengiriman.getNomorResi() != null && pengiriman.getNomorResi().toLowerCase().contains(searchText)) ||
+                                (pengiriman.getTujuan() != null && pengiriman.getTujuan().toLowerCase().contains(searchText)) ||
+                                (pengiriman.getNamaPengirim() != null && pengiriman.getNamaPengirim().toLowerCase().contains(searchText)) ||
+                                (pengiriman.getNamaPenerima() != null && pengiriman.getNamaPenerima().toLowerCase().contains(searchText));
+                    }
+                    boolean typeMatch = finalSelectedTypeEnum == null || pengiriman.getTipe() == finalSelectedTypeEnum;
+                    boolean statusMatch = selectedStatus == null || pengiriman.getStatus() == selectedStatus;
+                    return searchMatch && typeMatch && statusMatch;
+                })
+                .collect(Collectors.toList());
 
-                boolean statusMatch = true;
-                if (selectedStatus != null) {
-                    statusMatch = pengiriman.getStatus() == selectedStatus;
-                }
-                return searchMatch && typeMatch && statusMatch;
-            })
-            .collect(Collectors.toList());
+        // Ini yang sebelumnya hilang:
+        pagedShipmentList.setAll(currentlyDisplayedFilteredList);
     }
 
     @FXML

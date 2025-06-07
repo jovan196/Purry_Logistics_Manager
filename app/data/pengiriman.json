@@ -1,59 +1,56 @@
 [ {
-  "idPengiriman" : "17493097343930",
-  "nomorResi" : "JTN-17493097343930",
-  "tujuan" : "US",
+  "idPengiriman" : "17493157874640",
+  "nomorResi" : "JTN-17493157874640",
+  "tujuan" : "Cibaduyut",
   "tipe" : "DOMESTIK",
-  "status" : "MENUNGGU_KONFIRMASI",
-  "tanggalDibuat" : "2025-06-07T22:22:14.393194619",
-  "tanggalDiperbarui" : "2025-06-07T22:22:48.174362258",
-  "namaPengirim" : "JKWi",
-  "noTelpPengirim" : "087868762786",
-  "namaPenerima" : "P Diddy",
-  "noTelpPenerima" : "089379873287",
+  "status" : "DIKIRIM",
+  "tanggalDibuat" : "2025-06-08T00:03:07.464039",
+  "tanggalDiperbarui" : "2025-06-08T00:09:14.389433",
+  "namaPengirim" : "Lana",
+  "noTelpPengirim" : "08123456789",
+  "namaPenerima" : "Dita",
+  "noTelpPenerima" : "08123456788",
   "daftarParsel" : [ {
     "id" : "123",
-    "dimensiP" : 20,
-    "dimensiL" : 30,
-    "dimensiT" : 40,
-    "berat" : 50,
-    "jenis" : "Baju",
-    "registered" : true
-  } ],
-  "logStatus" : [ ],
-  "idCourier" : "C01"
-}, {
-  "idPengiriman" : "17493106724260",
-  "nomorResi" : "JTN-17493106724260",
-  "tujuan" : "adfnasf",
-  "tipe" : "DOMESTIK",
-  "status" : "MENUNGGU_KONFIRMASI",
-  "tanggalDibuat" : "2025-06-07T22:37:52.42640403",
-  "tanggalDiperbarui" : "2025-06-07T22:37:52.434808509",
-  "namaPengirim" : "fsfadsfs",
-  "noTelpPengirim" : "435325353253",
-  "namaPenerima" : "adfasfsddf",
-  "noTelpPenerima" : "435235353544",
-  "daftarParsel" : [ {
-    "id" : "4213",
-    "dimensiP" : 123,
-    "dimensiL" : 52,
-    "dimensiT" : 552,
-    "berat" : 199,
-    "jenis" : "Baju",
+    "dimensiP" : 10,
+    "dimensiL" : 10,
+    "dimensiT" : 10,
+    "berat" : 100,
+    "jenis" : "Buku",
     "registered" : true
   }, {
-    "id" : "5362",
-    "dimensiP" : 35,
-    "dimensiL" : 64,
-    "dimensiT" : 120,
-    "berat" : 578,
-    "jenis" : "Kulkas",
+    "id" : "124",
+    "dimensiP" : 88,
+    "dimensiL" : 88,
+    "dimensiT" : 99,
+    "berat" : 10,
+    "jenis" : "Pakaian",
     "registered" : true
   } ],
   "logStatus" : [ {
-    "timestamp" : "2025-06-07T22:37:52.42640403",
+    "timestamp" : "2025-06-08T00:03:07.464039",
     "status" : "MENUNGGU_KONFIRMASI",
     "message" : "Pengiriman berhasil dibuat dan menunggu konfirmasi dari admin."
+  }, {
+    "timestamp" : "2025-06-08T00:03:27.430045",
+    "status" : "DIPROSES",
+    "message" : "Pengiriman sedang diproses oleh sistem."
+  }, {
+    "timestamp" : "2025-06-08T00:03:27.430045",
+    "status" : "DIPROSES",
+    "message" : "Pengiriman sedang diproses oleh sistem."
+  }, {
+    "timestamp" : "2025-06-08T00:04:05.926664",
+    "status" : "MENUNGGU_KURIR",
+    "message" : "Pengiriman menunggu diambil oleh kurir."
+  }, {
+    "timestamp" : "2025-06-08T00:04:05.926664",
+    "status" : "MENUNGGU_KURIR",
+    "message" : "Pengiriman menunggu diambil oleh kurir."
+  }, {
+    "timestamp" : "2025-06-08T00:09:14.389475",
+    "status" : "DIKIRIM",
+    "message" : "Pengiriman sedang dikirim oleh kurir."
   } ],
-  "idCourier" : "C02"
+  "idCourier" : "C01"
 } ]

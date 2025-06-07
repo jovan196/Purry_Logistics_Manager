@@ -1,92 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" spacing="20.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.TrackingDashboardController">
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.labpro.controller.TrackingDashboardController"
+      spacing="20">
+
+    <!-- Padding luar -->
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+        <Insets top="20" left="20" right="20" bottom="20"/>
     </padding>
-    <children>
-      <AnchorPane>
-         <children>
-            <HBox alignment="CENTER_LEFT" spacing="20.0">
-               <children>
-                  <Label text="Manajemen Pengiriman" styleClass="header-link" />
-                  <Label text="Manajemen Kurir" styleClass="header-link" />
-                  <Label text="Manajemen Parsel" styleClass="header-link" />
-               </children>
-            </HBox>
-         </children>
-      </AnchorPane>
-        <Label fx:id="trackingTitleLabel" text="Tracking Pengiriman: 1001">
-            <font>
-                <Font name="System Bold" size="24.0" />
-            </font>
-        </Label>
-        <GridPane hgap="10.0" vgap="10.0">
-            <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="120.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            </columnConstraints>
-            <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            </rowConstraints>
-            <children>
-                <Label text="Status" styleClass="label-bold" />
-                <Label fx:id="statusLabel" text="Diproses" GridPane.columnIndex="1" />
-                <Label text="Kurir" styleClass="label-bold" GridPane.rowIndex="1" />
-                <Label fx:id="courierLabel" text="Danny" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                <Label text="Pengirim" styleClass="label-bold" GridPane.rowIndex="2" />
-                <Label fx:id="senderLabel" text="John / 082142" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                <Label text="Penerima" styleClass="label-bold" GridPane.rowIndex="3" />
-                <Label fx:id="receiverLabel" text="Jane / 082166" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-            </children>
-        </GridPane>
-        <VBox spacing="10.0" VBox.vgrow="ALWAYS">
-            <children>
-                <Label text="List Parsel">
-                    <font>
-                        <Font name="System Bold" size="18.0" />
-                    </font>
-                </Label>
-                <TableView fx:id="parcelTable">
-                    <columns>
-                        <TableColumn fx:id="parcelIdColumn" prefWidth="150.0" text="ID Parsel" />
-                        <TableColumn fx:id="dimensionColumn" prefWidth="200.0" text="Dimensi" />
-                        <TableColumn fx:id="weightColumn" prefWidth="150.0" text="Berat" />
-                        <TableColumn fx:id="itemTypeColumn" prefWidth="300.0" text="Jenis Barang" />
-                    </columns>
-                </TableView>
-            </children>
-        </VBox>
-        <VBox spacing="10.0" VBox.vgrow="ALWAYS">
-            <children>
-                <Label text="Log Status">
-                    <font>
-                        <Font name="System Bold" size="18.0" />
-                    </font>
-                </Label>
-                <TableView fx:id="logTable">
-                    <columns>
-                        <TableColumn fx:id="datetimeColumn" prefWidth="200.0" text="Datetime" />
-                        <TableColumn fx:id="logStatusColumn" prefWidth="250.0" text="Status" />
-                        <TableColumn fx:id="messageColumn" prefWidth="500.0" text="Pesan" />
-                    </columns>
-                </TableView>
-            </children>
-        </VBox>
-    </children>
+
+    <!-- Title -->
+    <Label fx:id="trackingTitleLabel" text="Tracking Pengiriman: 1001" style="-fx-font-size: 24px; " />
+
+    <!-- Informasi Detail -->
+    <GridPane hgap="10" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10" prefWidth="120" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10" prefWidth="100" />
+        </columnConstraints>
+        <children>
+            <Label text="Status" />
+            <Label fx:id="statusLabel" text="Diproses" GridPane.columnIndex="1" />
+
+            <Label text="Kurir" GridPane.rowIndex="1" />
+            <Label fx:id="courierLabel" text="Danny" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+            <Label text="Pengirim" GridPane.rowIndex="2" />
+            <Label fx:id="senderLabel" text="John / 082142" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+            <Label text="Penerima" GridPane.rowIndex="3" />
+            <Label fx:id="receiverLabel" text="Jane / 082166" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+        </children>
+    </GridPane>
+
+    <!-- List Parsel -->
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <Label text="List Parsel" style="-fx-font-size: 18px; " />
+        <StackPane style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8;" VBox.vgrow="ALWAYS">
+            <TableView fx:id="parcelTable" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="parcelIdColumn" prefWidth="150" text="ID Parsel" />
+                    <TableColumn fx:id="dimensionColumn" prefWidth="200" text="Dimensi" />
+                    <TableColumn fx:id="weightColumn" prefWidth="150" text="Berat" />
+                    <TableColumn fx:id="itemTypeColumn" prefWidth="300" text="Jenis Barang" />
+                </columns>
+            </TableView>
+        </StackPane>
+    </VBox>
+
+    <!-- Log Status -->
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <Label text="Log Status" style="-fx-font-size: 18px; " />
+        <StackPane style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8;" VBox.vgrow="ALWAYS">
+            <TableView fx:id="logTable" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="datetimeColumn" prefWidth="200" text="Datetime" />
+                    <TableColumn fx:id="logStatusColumn" prefWidth="250" text="Status" />
+                    <TableColumn fx:id="messageColumn" prefWidth="500" text="Pesan" />
+                </columns>
+            </TableView>
+        </StackPane>
+    </VBox>
+
 </VBox>
