@@ -16,7 +16,7 @@
          </center>
          <right>
             <Button onAction="#goToProfile" text="See Profile"
-                    style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-font-size: 12px; -fx-padding: 8px 16px;" />
+                    style="-fx-background-color: #007bff; -fx-text-fill: white;" />
          </right>
          <padding>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
