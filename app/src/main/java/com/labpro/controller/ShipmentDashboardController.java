@@ -89,7 +89,8 @@ public class ShipmentDashboardController implements Initializable {
 
     private PengirimanRepository pengirimanRepository;
     private CourierRepository courierRepository;
-    private ParcelRepository parcelRepository;    @Override
+    private ParcelRepository parcelRepository;    
+    @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         pengirimanRepository = PengirimanRepository.getInstance();
         courierRepository = new CourierRepository("data/courier.json", new JSONDataStoreAdapter());

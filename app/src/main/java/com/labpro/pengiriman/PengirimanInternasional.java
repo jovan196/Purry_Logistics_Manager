@@ -9,12 +9,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.labpro.parsel.Parcel;
 
-@JsonTypeName("INTERNASIONAL")
+//@JsonTypeName("INTERNASIONAL")
 public class PengirimanInternasional extends Pengiriman {
     private CustomsInformation customsInfo;
 
     public PengirimanInternasional(String tujuan, String namaPengirim, String noTelpPengirim,
-                                   String namaPenerima, String noTelpPenerima, 
+                                   String namaPenerima, String noTelpPenerima, List<Parcel> daftarParsel,
                                    CustomsInformation customsInfo) {
 
         super(tujuan, namaPengirim, noTelpPengirim, namaPenerima, noTelpPenerima);

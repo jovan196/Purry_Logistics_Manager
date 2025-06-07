@@ -4,7 +4,16 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+
 import com.labpro.parsel.Parcel;
+
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "tipe")
+@JsonSubTypes({
+    @JsonSubTypes.Type(value = Pengiriman.class, name = "DOMESTIK"),
+    @JsonSubTypes.Type(value = PengirimanInternasional.class, name = "INTERNASIONAL")
+})
 
 public class Pengiriman {
 

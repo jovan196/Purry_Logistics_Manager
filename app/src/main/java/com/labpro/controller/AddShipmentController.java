@@ -163,10 +163,10 @@ public class AddShipmentController implements Initializable {
             StatusPengiriman selectedStatus = statusComboBox.getSelectionModel().getSelectedItem();
             
             if (selectedStatus == null) {
-                throw new IllegalArgumentException("Status harus dipilih.");
+                throw new IllegalArgumentException("Status harus dipilih."); // kalo statusnya null
             }
             
-            // Business logic: If status is DIKIRIM, courier must be selected
+            // Business logic: If status is DIKIRIM, courier must be selected 
             if (selectedStatus == StatusPengiriman.DIKIRIM && selectedCourier == null) {
                 throw new IllegalArgumentException("Kurir harus dipilih untuk status DIKIRIM.");
             }
