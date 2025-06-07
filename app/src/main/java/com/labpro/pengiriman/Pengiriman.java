@@ -9,7 +9,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
 import com.labpro.parsel.Parcel;
 
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "tipe")
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "tipe", visible = true)
 @JsonSubTypes({
     @JsonSubTypes.Type(value = Pengiriman.class, name = "DOMESTIK"),
     @JsonSubTypes.Type(value = PengirimanInternasional.class, name = "INTERNASIONAL")
@@ -34,9 +34,10 @@ public class Pengiriman {
     private List<Parcel> daftarParsel;
     private List<LogStatus> logStatus;
     private String idCourier;
+    private static int idCounter = 0;
 
     public Pengiriman() {}    // Constructor used by AddShipmentController
-    public Pengiriman(String tujuan, String namaPengirim, String noTelpPengirim, String namaPenerima, String noTelpPenerima) {
+    public Pengiriman(String tujuan, String namaPengirim, String noTelpPengirim, String namaPenerima, String noTelpPenerima, TipePengiriman tipe) {
         this.tujuan = tujuan;
         this.namaPengirim = namaPengirim;
         this.noTelpPengirim = noTelpPengirim;
@@ -47,7 +48,15 @@ public class Pengiriman {
         this.tanggalDiperbarui = LocalDateTime.now();
         this.daftarParsel = new ArrayList<>();
         this.logStatus = new ArrayList<>();
-        this.nomorResi = this.idPengiriman;
+        LogStatus initialLog = new LogStatus(
+            this.tanggalDibuat, 
+            this.status, 
+            "Pengiriman berhasil dibuat dan menunggu konfirmasi dari admin."
+        );
+        this.addLogStatus(initialLog);
+        this.idPengiriman = System.currentTimeMillis() + String.valueOf(idCounter++);
+        this.nomorResi = "JTN-" + this.idPengiriman;
+        this.tipe = tipe;
     }    public Pengiriman(String idPengiriman, String tujuan, TipePengiriman tipe, String namaPengirim, String noTelpPengirim,
                       String namaPenerima, String noTelpPenerima, String idCourier) {
         this.idPengiriman = idPengiriman;

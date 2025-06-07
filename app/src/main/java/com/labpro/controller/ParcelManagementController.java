@@ -41,7 +41,7 @@ public class ParcelManagementController {
     private final PengirimanRepository pengirimanRepository;
     private ObservableList<Parcel> parcelList;    public ParcelManagementController() {
         this.parcelRepository = new ParcelRepository("data/parsel.json", new JSONDataStoreAdapter());
-        this.pengirimanRepository = new PengirimanRepository("data/pengiriman.json", new JSONDataStoreAdapter());
+        this.pengirimanRepository = PengirimanRepository.getInstance();
     }
 
     @FXML

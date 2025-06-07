@@ -424,7 +424,7 @@ public class ShipmentDashboardController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/TrackingDashboard.fxml"));
             Parent root = loader.load();
             TrackingDashboardController controller = loader.getController();
-            controller.loadShipmentData(pengiriman);
+            controller.setShipment(pengiriman);
 
             Stage stage = new Stage();
             stage.setTitle("Detail Tracking: " + pengiriman.getIdPengiriman());

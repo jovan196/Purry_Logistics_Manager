@@ -95,10 +95,7 @@ public class AddShipmentController implements Initializable {
         }
           // Setup courier combo box
         setupCourierComboBox();
-        
-        // Setup status combo box
-        setupStatusComboBox();
-        
+    
         // Setup parcel combo box
         setupParcelComboBox();
     }    public void loadShipmentForEdit(Pengiriman pengiriman) {
@@ -123,12 +120,7 @@ public class AddShipmentController implements Initializable {
                 courierComboBox.setValue(courier);
             }
         }
-        
-        // Set status selection
-        if (statusComboBox != null) {
-            statusComboBox.setValue(pengiriman.getStatus());
-        }
-        
+
         // Load existing parcels
         selectedParcels.clear();
         selectedParcels.addAll(pengiriman.getDaftarParsel());
@@ -160,32 +152,23 @@ public class AddShipmentController implements Initializable {
             String telpPenerimaText = this.telpPenerima.getText();
               // Validate courier and status selection
             Courier selectedCourier = courierComboBox.getSelectionModel().getSelectedItem();
-            StatusPengiriman selectedStatus = statusComboBox.getSelectionModel().getSelectedItem();
+            StatusPengiriman selectedStatus = StatusPengiriman.MENUNGGU_KONFIRMASI;
+    
             
-            if (selectedStatus == null) {
-                throw new IllegalArgumentException("Status harus dipilih."); // kalo statusnya null
+            if (selectedCourier == null){
+                throw new IllegalArgumentException("Kurir tidak boleh kosong");
             }
-            
-            // Business logic: If status is DIKIRIM, courier must be selected 
-            if (selectedStatus == StatusPengiriman.DIKIRIM && selectedCourier == null) {
-                throw new IllegalArgumentException("Kurir harus dipilih untuk status DIKIRIM.");
-            }
-            
-            // Business logic: Automatically set status to DIKIRIM when courier is assigned (if status is MENUNGGU_KURIR)
-            if (selectedCourier != null && selectedStatus == StatusPengiriman.MENUNGGU_KURIR) {
-                selectedStatus = StatusPengiriman.DIKIRIM;
-                statusComboBox.setValue(selectedStatus);
-            }
-            
             // Validate parcel selection for new shipments
             if (pengirimanToEdit == null && selectedParcels.isEmpty()) {
                 throw new IllegalArgumentException("Minimal satu parsel harus dipilih.");
-            }            if (pengirimanToEdit != null) { // Mode Update
+            }            
+
+            if (pengirimanToEdit != null) { // Mode Update
                 pengirimanToEdit.setTujuan(tujuanText);
                 pengirimanToEdit.setNamaPengirim(namaPengirimText);
                 pengirimanToEdit.setNoTelpPengirim(telpPengirimText);
                 pengirimanToEdit.setNamaPenerima(namaPenerimaText);                pengirimanToEdit.setNoTelpPenerima(telpPenerimaText);
-                pengirimanToEdit.setIdCourier(selectedCourier != null ? selectedCourier.getId() : null);
+                pengirimanToEdit.setIdCourier(selectedCourier.getId());
                 pengirimanToEdit.setStatus(selectedStatus);
                 pengirimanToEdit.setTanggalDiperbarui(java.time.LocalDateTime.now());
                 
@@ -220,7 +203,7 @@ public class AddShipmentController implements Initializable {
                     CustomsInformation customsInfo = new CustomsInformation(kodePajakText, this.pathDokumenPdf.getText());
                     this.newOrUpdatedShipment = new PengirimanInternasional(tujuanText, namaPengirimText, telpPengirimText, namaPenerimaText, telpPenerimaText, customsInfo);
                 } else {
-                    this.newOrUpdatedShipment = new Pengiriman(tujuanText, namaPengirimText, telpPengirimText, namaPenerimaText, telpPenerimaText);
+                    this.newOrUpdatedShipment = new Pengiriman(tujuanText, namaPengirimText, telpPengirimText, namaPenerimaText, telpPenerimaText, tipe);
                 }
                 
                 this.newOrUpdatedShipment.setIdCourier(selectedCourier != null ? selectedCourier.getId() : null);
@@ -232,9 +215,6 @@ public class AddShipmentController implements Initializable {
                     this.newOrUpdatedShipment.tambahParsel(parcel);
                     parcel.setRegistered(true);
                 }
-                
-                // Save the new shipment and parcel changes
-                pengirimanRepository.add(this.newOrUpdatedShipment);
                 parcelRepository.saveAll(parcelRepository.findAll());
             }
             
@@ -297,37 +277,7 @@ public class AddShipmentController implements Initializable {
             });
             
             courierComboBox.setPromptText("Pilih Kurir");
-        }    }
-    
-    private void setupStatusComboBox() {
-        if (statusComboBox != null) {
-            statusComboBox.getItems().setAll(StatusPengiriman.values());
-            statusComboBox.setValue(StatusPengiriman.MENUNGGU_KONFIRMASI);
-            statusComboBox.setPromptText("Pilih Status");
-            
-            // Custom converter to display readable status names
-            statusComboBox.setConverter(new StringConverter<StatusPengiriman>() {
-                @Override
-                public String toString(StatusPengiriman status) {
-                    if (status != null) {
-                        return switch (status) {
-                            case MENUNGGU_KONFIRMASI -> "Menunggu Konfirmasi";
-                            case DIPROSES -> "Diproses";
-                            case MENUNGGU_KURIR -> "Menunggu Kurir";
-                            case DIKIRIM -> "Dikirim";
-                            case TIBA_DI_TUJUAN -> "Tiba di Tujuan";
-                            case GAGAL -> "Gagal";
-                        };
-                    }
-                    return "";
-                }
-
-                @Override
-                public StatusPengiriman fromString(String string) {
-                    return null; // Not needed for this use case
-                }
-            });
-        }
+        }    
     }
     
     private void setupParcelComboBox() {
