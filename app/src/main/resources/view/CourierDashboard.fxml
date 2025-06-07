@@ -1,38 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.layout.StackPane?>
 
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.labpro.controller.CourierDashboardController"
-      spacing="20"
-      alignment="CENTER"
-      style="-fx-background-color: #f9f9f9;"
-      maxWidth="900"
-      prefWidth="900">
+      spacing="20">
 
+    <!-- Padding luar -->
     <padding>
-        <Insets top="20" right="30" bottom="20" left="30"/>
+        <Insets top="20" left="20" right="20" bottom="20"/>
     </padding>
 
-    <HBox alignment="TOP_RIGHT" prefWidth="900">
-        <Button text="See Profile" onAction="#goToProfile" style="-fx-background-color: #007BFF; -fx-text-fill: white;"/>
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Courier Dashboard 🧢" style="-fx-font-size: 20px;" />
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="See Profile" onAction="#goToProfile" style="-fx-background-color: #007BFF; -fx-text-fill: white;" />
     </HBox>
 
-    <Label text="Courier Dashboard 🧢" style="-fx-font-size: 20px;" />
-    <Label fx:id="clockLabel" text="00::00::00" style="-fx-font-size: 16px; -fx-text-fill: #007bff;"/>
+    <!-- Clock -->
+    <Label fx:id="clockLabel" text="00::00::00" style="-fx-font-size: 16px; -fx-text-fill: #007bff;" />
 
-    <Separator/>
+    <!-- On Going Shipments -->
     <Label text="On Going Shipments" style="-fx-font-size: 13px;" />
-
-    <StackPane style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8;">
-        <TableView fx:id="pengirimanTable"
-                   prefWidth="900"
-                   style="-fx-background-color: transparent;">
+    <StackPane style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8;"
+               VBox.vgrow="ALWAYS">
+        <TableView fx:id="pengirimanTable" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
             <columns>
                 <TableColumn fx:id="idColumn" text="No. Resi" />
                 <TableColumn fx:id="penerimaColumn" text="Nama Penerima" />
@@ -43,11 +39,11 @@
         </TableView>
     </StackPane>
 
-    <Separator/>
+    <!-- Available Shipments -->
     <Label text="Available Shipments" style="-fx-font-size: 13px;" />
-
-    <StackPane style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8;">
-        <TableView fx:id="availableTable" prefWidth="900" style="-fx-background-color: transparent;">
+    <StackPane style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8;"
+               VBox.vgrow="ALWAYS">
+        <TableView fx:id="availableTable" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
             <columns>
                 <TableColumn fx:id="idAvailableColumn" text="No. Resi"/>
                 <TableColumn fx:id="penerimaAvailableColumn" text="Nama Penerima"/>

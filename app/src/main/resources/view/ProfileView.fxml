@@ -3,6 +3,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
 
 <?import javafx.collections.FXCollections?>
 <?import java.lang.String?>
@@ -13,6 +14,11 @@
     <padding><Insets top="20" left="20" right="20" bottom="20"/></padding>
 
     <Label text="Profile Page 🧍" style="-fx-font-size: 20px;"/>
+
+    <VBox spacing="10" alignment="CENTER">
+        <ImageView fx:id="profileImageView" fitWidth="120" fitHeight="120" />
+        <Button text="Ganti Foto Profil" fx:id="changePhotoButton" onAction="#handleChangePhoto" style="-fx-background-color: #28a745; -fx-text-fill: white;"/>
+    </VBox>
 
     <HBox spacing="10" alignment="CENTER">
         <Label text="Name: "/>
