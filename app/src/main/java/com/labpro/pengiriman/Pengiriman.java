@@ -1,20 +1,18 @@
 package com.labpro.pengiriman;
 
-import com.labpro.parsel.Parcel;
-
-// import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.labpro.parsel.Parcel;
 
 public class Pengiriman {
 
     public enum TipePengiriman {
         DOMESTIK,
         INTERNASIONAL
-    }
-
-    private String idPengiriman;
+    }    private String idPengiriman;
+    private String nomorResi;
     private String tujuan;
     private TipePengiriman tipe;
     private StatusPengiriman status;
@@ -25,13 +23,26 @@ public class Pengiriman {
     private String namaPenerima;
     private String noTelpPenerima;
     private List<Parcel> daftarParsel;
+    private List<LogStatus> logStatus;
     private String idCourier;
 
-    public Pengiriman() {}
-
-    public Pengiriman(String idPengiriman, String tujuan, TipePengiriman tipe, String namaPengirim, String noTelpPengirim,
+    public Pengiriman() {}    // Constructor used by AddShipmentController
+    public Pengiriman(String tujuan, String namaPengirim, String noTelpPengirim, String namaPenerima, String noTelpPenerima) {
+        this.tujuan = tujuan;
+        this.namaPengirim = namaPengirim;
+        this.noTelpPengirim = noTelpPengirim;
+        this.namaPenerima = namaPenerima;
+        this.noTelpPenerima = noTelpPenerima;
+        this.status = StatusPengiriman.MENUNGGU_KONFIRMASI;
+        this.tanggalDibuat = LocalDateTime.now();
+        this.tanggalDiperbarui = LocalDateTime.now();
+        this.daftarParsel = new ArrayList<>();
+        this.logStatus = new ArrayList<>();
+        this.nomorResi = this.idPengiriman;
+    }    public Pengiriman(String idPengiriman, String tujuan, TipePengiriman tipe, String namaPengirim, String noTelpPengirim,
                       String namaPenerima, String noTelpPenerima, String idCourier) {
         this.idPengiriman = idPengiriman;
+        this.nomorResi = idPengiriman;
         this.tujuan = tujuan;
         this.tipe = tipe;
         this.namaPengirim = namaPengirim;
@@ -42,15 +53,37 @@ public class Pengiriman {
         this.tanggalDibuat = LocalDateTime.now();
         this.tanggalDiperbarui = LocalDateTime.now();
         this.daftarParsel = new ArrayList<>();
+        this.logStatus = new ArrayList<>();
+        this.idCourier = idCourier;
+    }    // Full constructor for JSON deserialization
+    public Pengiriman(String idPengiriman, String nomorResi, String tujuan, StatusPengiriman status,
+                      LocalDateTime tanggalDibuat, LocalDateTime tanggalDiperbarui,
+                      String namaPengirim, String noTelpPengirim, String namaPenerima, String noTelpPenerima,
+                      List<Parcel> daftarParsel, List<LogStatus> logStatus, String tipe, String idCourier) {
+        this.idPengiriman = idPengiriman;
+        this.nomorResi = nomorResi != null ? nomorResi : idPengiriman;
+        this.tujuan = tujuan;
+        this.status = status;
+        this.tanggalDibuat = tanggalDibuat;
+        this.tanggalDiperbarui = tanggalDiperbarui;
+        this.namaPengirim = namaPengirim;
+        this.noTelpPengirim = noTelpPengirim;
+        this.namaPenerima = namaPenerima;
+        this.noTelpPenerima = noTelpPenerima;
+        this.daftarParsel = daftarParsel != null ? daftarParsel : new ArrayList<>();
+        this.logStatus = logStatus != null ? logStatus : new ArrayList<>();
+        this.tipe = TipePengiriman.valueOf(tipe);
         this.idCourier = idCourier;
     }
 
     // Getter dan Setter
     public String getIdPengiriman() {
         return idPengiriman;
-    }
-    public void setIdPengiriman(String idPengiriman) {
+    }    public void setIdPengiriman(String idPengiriman) {
         this.idPengiriman = idPengiriman;
+        if (this.nomorResi == null) {
+            this.nomorResi = idPengiriman;
+        }
     }
     public String getTujuan() {
         return tujuan;
@@ -60,9 +93,12 @@ public class Pengiriman {
     }
     public TipePengiriman getTipe() {
         return tipe;
-    }
-    public void setTipe(TipePengiriman tipe) {
+    }    public void setTipe(TipePengiriman tipe) {
         this.tipe = tipe;
+    }
+    
+    public void setTipe(String tipe) {
+        this.tipe = TipePengiriman.valueOf(tipe);
     }
     public StatusPengiriman getStatus() {
         return status;
@@ -73,6 +109,11 @@ public class Pengiriman {
     public LocalDateTime getTanggalDibuat() {
         return tanggalDibuat;
     }
+    
+    public void setTanggalDibuat(LocalDateTime tanggalDibuat) {
+        this.tanggalDibuat = tanggalDibuat;
+    }
+    
     public LocalDateTime getTanggalDiperbarui() {
         return tanggalDiperbarui;
     }
@@ -82,30 +123,68 @@ public class Pengiriman {
     public String getNamaPengirim() {
         return namaPengirim;
     }
+    public void setNamaPengirim(String namaPengirim) {
+        this.namaPengirim = namaPengirim;
+    }
     public String getNoTelpPengirim() {
         return noTelpPengirim;
+    }
+    public void setNoTelpPengirim(String noTelpPengirim) {
+        this.noTelpPengirim = noTelpPengirim;
     }
     public String getNamaPenerima() {
         return namaPenerima;
     }
+    public void setNamaPenerima(String namaPenerima) {
+        this.namaPenerima = namaPenerima;
+    }
     public String getNoTelpPenerima() {
         return noTelpPenerima;
+    }
+    public void setNoTelpPenerima(String noTelpPenerima) {
+        this.noTelpPenerima = noTelpPenerima;
     }
     public List<Parcel> getDaftarParsel() {
         return daftarParsel;
     }
+    
+    public void setDaftarParsel(List<Parcel> daftarParsel) {
+        this.daftarParsel = daftarParsel != null ? daftarParsel : new ArrayList<>();
+    }
+    
     public String getIdCourier() {
         return idCourier;
     }
     public void setIdCourier(String idCourier) {
         this.idCourier = idCourier;
+    }    // Additional required methods
+    public String getNomorResi() {
+        return nomorResi != null ? nomorResi : idPengiriman;
     }
 
-    // Operasi terkait parsel
+    public void setNomorResi(String nomorResi) {
+        this.nomorResi = nomorResi;
+    }
+
+    public List<LogStatus> getLogStatus() {
+        return logStatus;
+    }
+
+    public void setLogStatus(List<LogStatus> logStatus) {
+        this.logStatus = logStatus;
+    }
+
+    public void addLogStatus(LogStatus status) {
+        this.logStatus.add(status);
+    }    // Operasi terkait parsel
     public void tambahParsel(Parcel parsel) {
-        daftarParsel.add(parsel);
+        if (parsel != null) {
+            daftarParsel.add(parsel);
+            tanggalDiperbarui = LocalDateTime.now();
+        }
     }
     public void hapusParsel(String idParsel) {
         daftarParsel.removeIf(p -> p.getId().equals(idParsel));
+        tanggalDiperbarui = LocalDateTime.now();
     }
 }

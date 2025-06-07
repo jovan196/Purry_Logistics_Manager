@@ -1,5 +1,7 @@
 package com.labpro.controller;
 
+import java.util.List;
+
 import com.labpro.analytics.AnalyticsWidgetFactory;
 import com.labpro.auth.SessionManager;
 import com.labpro.clock.Clock;
@@ -11,8 +13,6 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
-
-import java.util.List;
 
 public class AdminDashboardController {
     @FXML private Label clockLabel;
@@ -34,7 +34,14 @@ public class AdminDashboardController {
     @FXML
     private void goToParcelManagement() {
         SceneController.switchTo("/view/ParcelManagement.fxml");
-    }    @FXML
+    }
+
+    @FXML
+    private void goToShipmentManagement() {
+        SceneController.switchTo("/view/ShipmentDashboard.fxml");
+    }
+
+    @FXML
     private void goToManCourierController() {
         SceneController.switchTo("/view/ManCourierView.fxml");
     }

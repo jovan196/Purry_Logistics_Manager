@@ -19,3 +19,61 @@ body {
     -fx-font-size: 16px;
     -fx-text-fill: #333;
 }
+
+.nav-toggle-button {
+    -fx-background-color: transparent; 
+    -fx-border-color: transparent; 
+    -fx-padding: 5 10 5 10; 
+    -fx-text-fill: -fx-text-base-color; 
+    -fx-font-size: 14px;
+    -fx-cursor: hand; 
+}
+
+.nav-toggle-button:selected {
+    -fx-text-fill: #007bff; 
+    -fx-border-color: transparent transparent #007bff transparent; 
+    -fx-border-width: 0 0 2 0; 
+}
+
+.nav-toggle-button:hover {
+    -fx-background-color: #f0f0f0;
+}
+
+.table-cell {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.status-menunggu-konfirmasi {
+    -fx-background-color: #FFF3CD; 
+    -fx-text-fill: #856404;
+    -fx-padding: 3px 6px;
+    -fx-background-radius: 5px;
+}
+
+.status-diproses, .status-menunggu-kurir {
+    -fx-background-color: #D1ECF1; 
+    -fx-text-fill: #0C5460;
+    -fx-padding: 3px 6px;
+    -fx-background-radius: 5px;
+}
+
+.status-dikirim {
+    -fx-background-color: #CCE5FF; 
+    -fx-text-fill: #004085;
+    -fx-padding: 3px 6px;
+    -fx-background-radius: 5px;
+}
+
+.status-tiba-di-tujuan {
+    -fx-background-color: #D4EDDA; 
+    -fx-text-fill: #155724;
+    -fx-padding: 3px 6px;
+    -fx-background-radius: 5px;
+}
+
+.status-gagal {
+    -fx-background-color: #F8D7DA; 
+    -fx-text-fill: #721C24;
+    -fx-padding: 3px 6px;
+    -fx-background-radius: 5px;
+}

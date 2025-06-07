@@ -34,9 +34,8 @@
             
             <!-- Management Buttons Section -->
             <VBox spacing="15">
-               <Label text="Management" style="-fx-font-size: 15px;" />
-               <HBox spacing="15" alignment="CENTER_LEFT">
-                  <Button onAction="#goToParcelManagement" text="Shipment Management"
+               <Label text="Management" style="-fx-font-size: 15px;" />               <HBox spacing="15" alignment="CENTER_LEFT">
+                  <Button onAction="#goToShipmentManagement" text="Shipment Management"
                           style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-pref-width: 120px; -fx-font-size: 12px;" />
                   <Button onAction="#goToParcelManagement" text="Parcel Management" 
                           style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-pref-width: 120px; -fx-font-size: 12px;" />

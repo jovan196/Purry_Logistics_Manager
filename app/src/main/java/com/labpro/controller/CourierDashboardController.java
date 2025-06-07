@@ -1,24 +1,30 @@
 package com.labpro.controller;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
 import com.labpro.auth.SessionManager;
 import com.labpro.auth.UserCourier;
+import com.labpro.clock.Clock;
 import com.labpro.courier.Courier;
-import com.labpro.datastore.JSONDataStoreAdapter;
 import com.labpro.pengiriman.Pengiriman;
 import com.labpro.pengiriman.StatusPengiriman;
 import com.labpro.repository.PengirimanRepository;
+
 import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
-import com.labpro.clock.Clock;
-
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 
 public class CourierDashboardController {
     @FXML private TableView<Pengiriman> pengirimanTable;
@@ -40,11 +46,9 @@ public class CourierDashboardController {
     private PengirimanRepository pengirimanRepository;
     // private Clock clock;
 
-    private Courier currentCourier;
-
-    @FXML
+    private Courier currentCourier;    @FXML
     public void initialize() {
-        pengirimanRepository = new PengirimanRepository("data/pengiriman.json", new JSONDataStoreAdapter());
+        pengirimanRepository = PengirimanRepository.getInstance();
         pengirimanTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         availableTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 

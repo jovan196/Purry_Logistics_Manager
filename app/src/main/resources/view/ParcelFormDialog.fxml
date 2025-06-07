@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml" fx:controller="com.labpro.controller.ParcelFormDialogController"
+      prefWidth="450" prefHeight="400">
+    <padding><Insets top="20" left="20" right="20" bottom="20"/></padding>
+
+    <!-- Header -->
+    <Label fx:id="headerLabel" text="Tambah Parsel Baru" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <Separator/>
+
+    <!-- Form Fields -->
+    <GridPane hgap="15" vgap="15">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120" prefWidth="130"/>
+            <ColumnConstraints minWidth="200" prefWidth="270"/>
+        </columnConstraints>
+
+        <Label text="ID Parsel:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="idField" promptText="Masukkan ID parsel" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Dimensi P (cm):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="dimensiPField" promptText="Panjang dalam cm" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Dimensi L (cm):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="dimensiLField" promptText="Lebar dalam cm" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Dimensi T (cm):" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="dimensiTField" promptText="Tinggi dalam cm" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Berat (gram):" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <TextField fx:id="beratField" promptText="Berat dalam gram" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Jenis Barang:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <TextField fx:id="jenisField" promptText="e.g., Pakaian, Elektronik" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+    </GridPane>
+
+    <!-- Status Message -->
+    <Label fx:id="statusLabel" textFill="blue" wrapText="true"/>
+
+    <!-- Spacer -->
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <!-- Buttons -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Batal" onAction="#handleCancel" prefWidth="80"/>
+        <Button fx:id="saveButton" text="Simpan" onAction="#handleSave" 
+                style="-fx-background-color: #007bff; -fx-text-fill: white;" prefWidth="80"/>
+    </HBox>
+</VBox>
