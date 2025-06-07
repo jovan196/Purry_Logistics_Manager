@@ -14,6 +14,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.*;
 import javafx.scene.image.* ; 
+import javafx.stage.FileChooser;
+import javafx.scene.shape.Circle;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -39,9 +41,12 @@ public class ManCourierController  {
         TabelManagementKurir.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         fotoprofilkurirColumn.setCellValueFactory(cellData -> {
             ImageView imageView = new ImageView(cellData.getValue().getFotoProfil());
-            imageView.setFitWidth(40);
-            imageView.setFitHeight(40);
-            imageView.setPreserveRatio(true);
+            double radius = 20;
+            imageView.setFitWidth(radius * 2);
+            imageView.setFitHeight(radius * 2);
+            imageView.setPreserveRatio(false);
+            Circle clip = new Circle(radius, radius, radius);
+            imageView.setClip(clip);
             return new javafx.beans.property.SimpleObjectProperty<>(imageView);
         });
         namakurirColumn.setCellValueFactory(cellData ->
@@ -111,9 +116,32 @@ public class ManCourierController  {
         genderCombo.setValue(courier.getGender());
         Label birthLabel = new Label("Tanggal Lahir (yyyy-MM-dd):");
         TextField birthField = new TextField(courier.getBirthDate().toString());
-        Label fotoLabel = new Label("Foto Profil (opsional, path):");
+        Label fotoLabel = new Label("Foto Profil:");
         TextField fotoField = new TextField(courier.getFotoProfilPath());
         fotoField.setPromptText("/DefaultProfile.png");
+        Button pilihFotoButton = new Button("Ganti Foto");
+        // Preview foto profil
+        ImageView previewImage = new ImageView(courier.getFotoProfil());
+        double radius = 30;
+        previewImage.setFitWidth(radius * 2);
+        previewImage.setFitHeight(radius * 2);
+        previewImage.setPreserveRatio(false);
+        Circle clip = new Circle(radius, radius, radius);
+        previewImage.setClip(clip);
+
+        pilihFotoButton.setOnAction(e -> {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Pilih Foto Profil");
+            fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
+            );
+            java.io.File selectedFile = fileChooser.showOpenDialog(dialog.getDialogPane().getScene().getWindow());
+            if (selectedFile != null) {
+                String absolutePath = selectedFile.getAbsolutePath();
+                fotoField.setText(absolutePath);
+                previewImage.setImage(new Image("file:" + absolutePath));
+            }
+        });
 
         GridPane grid = new GridPane();
         grid.setHgap(10);
@@ -126,6 +154,8 @@ public class ManCourierController  {
         grid.add(birthField, 1, 2);
         grid.add(fotoLabel, 0, 3);
         grid.add(fotoField, 1, 3);
+        grid.add(pilihFotoButton, 2, 3);
+        grid.add(previewImage, 1, 4);
         dialog.getDialogPane().setContent(grid);
 
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
@@ -147,9 +177,7 @@ public class ManCourierController  {
                     courier.setName(newName);
                     courier.setGender(newGender);
                     courier.setBirthDate(birthDate);
-                    if (!fotoPath.isEmpty()) {
-                        courier.setFotoProfilPath(fotoPath); // simpan path user
-                    }
+                    courier.setFotoProfilPath(fotoPath); // path absolut atau default
                     // Simpan perubahan ke repository
                     updateCourierInRepository(courier);
                     loadManCourier();
