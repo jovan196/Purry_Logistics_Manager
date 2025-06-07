@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Plugin-Name: Sample Analytics Plugin
+Plugin-Version: 1.0.0
+Plugin-Description: A sample analytics plugin showing delivery trends
+Plugin-Class: com.labpro.plugins.SampleAnalyticsPlugin
+Plugin-Type: ANALYTICS
+Created-By: 24.0.1 (Oracle Corporation)
+

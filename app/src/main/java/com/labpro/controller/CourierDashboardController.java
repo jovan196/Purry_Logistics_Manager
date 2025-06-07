@@ -38,7 +38,7 @@ public class CourierDashboardController {
     @FXML private Label clockLabel;
 
     private PengirimanRepository pengirimanRepository;
-    private Clock clock;
+    // private Clock clock;
 
     private Courier currentCourier;
 
