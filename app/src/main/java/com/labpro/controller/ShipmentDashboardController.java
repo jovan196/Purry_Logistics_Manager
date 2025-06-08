@@ -23,7 +23,6 @@ import com.labpro.repository.PengirimanRepository;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -33,7 +32,6 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TableCell;
@@ -45,6 +43,8 @@ import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Callback;
@@ -83,7 +83,8 @@ public class ShipmentDashboardController implements Initializable {
 
     private PengirimanRepository pengirimanRepository;
     private CourierRepository courierRepository;
-    private ParcelRepository parcelRepository;    
+    private ParcelRepository parcelRepository;
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         pengirimanRepository = PengirimanRepository.getInstance();
@@ -119,7 +120,9 @@ public class ShipmentDashboardController implements Initializable {
                 }
             });
         }
-    }    private void setupTableColumns() {
+    }
+
+    private void setupTableColumns() {
         idColumn.setCellValueFactory(new PropertyValueFactory<>("idPengiriman"));
         destinationColumn.setCellValueFactory(new PropertyValueFactory<>("tujuan"));
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("tipe"));
@@ -214,12 +217,8 @@ public class ShipmentDashboardController implements Initializable {
             }
         };
         actionsColumn.setCellFactory(cellFactory);
-    }    private Button createIconButton(String iconPath, String tooltipText, String fallbackText) {
-        Button button = new Button();
-        
-        button.setPrefSize(30, 30);
-        button.setMinSize(30, 30);
-        button.setMaxSize(30, 30);
+    }
+    private Button createIconButton(String iconPath, String tooltipText, String fallbackText) {
         
         // Use Unicode symbols directly since image files don't exist
         String iconSymbol;
@@ -238,12 +237,20 @@ public class ShipmentDashboardController implements Initializable {
             iconSymbol = fallbackText;
             color = "#6c757d";
         }
+        Button button = new Button(iconSymbol);
         
-        button.setText(iconSymbol);
+        button.setPrefSize(30, 30);
+        button.setMinSize(30, 30);
+        button.setMaxSize(30, 30);
+
+        String os = System.getProperty("os.name").toLowerCase();
+        String emojiFont = os.contains("mac") ? "Apple Color Emoji" : "Segoe UI Emoji";
+        
+        button.setFont(Font.font(emojiFont, FontWeight.NORMAL, 9));
         button.setStyle(String.format(
+            "-fx-alignment: center; " +
             "-fx-background-color: transparent; " +
             "-fx-text-fill: %s; " +
-            "-fx-font-size: 16px; " +
             "-fx-border-color: %s; " +
             "-fx-border-width: 1px; " +
             "-fx-border-radius: 4px; " +
@@ -257,7 +264,6 @@ public class ShipmentDashboardController implements Initializable {
             button.setStyle(String.format(
                 "-fx-background-color: %s; " +
                 "-fx-text-fill: white; " +
-                "-fx-font-size: 16px; " +
                 "-fx-border-color: %s; " +
                 "-fx-border-width: 1px; " +
                 "-fx-border-radius: 4px; " +
@@ -311,42 +317,6 @@ public class ShipmentDashboardController implements Initializable {
             statusFilterComboBox.valueProperty().addListener((obs, oldVal, newVal) -> applyFiltersAndPaginate());
         }
     }
-
-//    private void applyFiltersAndPaginate() {
-//        String searchText = (searchField != null && searchField.getText() != null) ? searchField.getText().toLowerCase() : "";
-//
-//        TipePengiriman selectedTypeEnum = null;
-//        if (typeFilterGroup != null) {
-//            if (domesticFilterButton != null && domesticFilterButton.isSelected()) selectedTypeEnum = TipePengiriman.DOMESTIK;
-//            else if (internationalFilterButton != null && internationalFilterButton.isSelected()) selectedTypeEnum = TipePengiriman.INTERNASIONAL;
-//        }
-//
-//        StatusPengiriman selectedStatus = (statusFilterComboBox != null) ? statusFilterComboBox.getValue() : null;
-//
-//        final TipePengiriman finalSelectedTypeEnum = selectedTypeEnum;
-//
-//        this.currentlyDisplayedFilteredList = masterShipmentList.stream()
-//            .filter(pengiriman -> {
-//                boolean searchMatch = true;
-//                if (!searchText.isEmpty()) {
-//                    searchMatch = (pengiriman.getIdPengiriman() != null && pengiriman.getIdPengiriman().toLowerCase().contains(searchText)) ||
-//                                  (pengiriman.getNomorResi() != null && pengiriman.getNomorResi().toLowerCase().contains(searchText)) ||
-//                                  (pengiriman.getTujuan() != null && pengiriman.getTujuan().toLowerCase().contains(searchText)) ||
-//                                  (pengiriman.getNamaPengirim() != null && pengiriman.getNamaPengirim().toLowerCase().contains(searchText)) ||
-//                                  (pengiriman.getNamaPenerima() != null && pengiriman.getNamaPenerima().toLowerCase().contains(searchText));
-//                }                boolean typeMatch = true;
-//                if (finalSelectedTypeEnum != null) {
-//                    typeMatch = pengiriman.getTipe() == finalSelectedTypeEnum;
-//                }
-//
-//                boolean statusMatch = true;
-//                if (selectedStatus != null) {
-//                    statusMatch = pengiriman.getStatus() == selectedStatus;
-//                }
-//                return searchMatch && typeMatch && statusMatch;
-//            })
-//            .collect(Collectors.toList());
-//    }
 
     private void applyFiltersAndPaginate() {
         String searchText = (searchField != null && searchField.getText() != null) ? searchField.getText().toLowerCase() : "";

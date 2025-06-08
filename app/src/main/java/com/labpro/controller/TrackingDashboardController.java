@@ -82,16 +82,25 @@ public class TrackingDashboardController implements Initializable {
 
     private void displayShipmentDetails() {
         if (currentShipment == null) return;
-        
+
         trackingTitleLabel.setText("Tracking Pengiriman: " + currentShipment.getNomorResi());
-        statusLabel.setText(currentShipment.getStatus().toString()); 
+        statusLabel.setText(currentShipment.getStatus().toString());
         senderLabel.setText(currentShipment.getNamaPengirim() + " / " + currentShipment.getNoTelpPengirim());
         receiverLabel.setText(currentShipment.getNamaPenerima() + " / " + currentShipment.getNoTelpPenerima());
-        
+
+        // Penanganan aman untuk courier
         String idKurir = currentShipment.getIdCourier();
-        Courier courier = courierRepository.findById(idKurir);
-        courierLabel.setText(courier.getName());
-       
+        if (idKurir == null) {
+            courierLabel.setText("Belum ada kurir");
+        } else {
+            Courier courier = courierRepository.findById(idKurir);
+            if (courier != null) {
+                courierLabel.setText(courier.getName());
+            } else {
+                courierLabel.setText("Unknown Courier");
+            }
+        }
+
         parcelTable.setItems(FXCollections.observableArrayList(currentShipment.getDaftarParsel()));
         logTable.setItems(FXCollections.observableArrayList(currentShipment.getLogStatus()));
     }

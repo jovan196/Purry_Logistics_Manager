@@ -163,6 +163,8 @@ public class AddShipmentController implements Initializable {
                 throw new IllegalArgumentException("Minimal satu parsel harus dipilih.");
             }            
 
+            List<Parcel> allParcels = parcelRepository.findAll();
+
             if (pengirimanToEdit != null) { // Mode Update
                 pengirimanToEdit.setTujuan(tujuanText);
                 pengirimanToEdit.setNamaPengirim(namaPengirimText);
@@ -171,26 +173,31 @@ public class AddShipmentController implements Initializable {
                 pengirimanToEdit.setIdCourier(selectedCourier.getId());
                 pengirimanToEdit.setStatus(selectedStatus);
                 pengirimanToEdit.setTanggalDiperbarui(java.time.LocalDateTime.now());
-                
-                // Update parcels - mark old parcels as unregistered
+            
                 for (Parcel oldParcel : pengirimanToEdit.getDaftarParsel()) {
-                    oldParcel.setRegistered(false);
+                    allParcels.stream()
+                            .filter(p -> p.getId().equals(oldParcel.getId()))
+                            .findFirst()
+                            .ifPresent(p -> p.setRegistered(false));
                 }
-                parcelRepository.saveAll(parcelRepository.findAll());
                 
                 // Clear old parcels and add new ones
                 pengirimanToEdit.getDaftarParsel().clear();
-                for (Parcel parcel : selectedParcels) {
-                    pengirimanToEdit.tambahParsel(parcel);
-                    parcel.setRegistered(true);
-                }                // Update customs info for international shipments
+                for (Parcel newParcel : selectedParcels) {
+                    pengirimanToEdit.tambahParsel(newParcel);
+                    allParcels.stream()
+                            .filter(p -> p.getId().equals(newParcel.getId()))
+                            .findFirst()
+                            .ifPresent(p -> p.setRegistered(true));
+                }       
+
                 if (pengirimanToEdit instanceof PengirimanInternasional) {
                     PengirimanInternasional pi = (PengirimanInternasional) pengirimanToEdit;
                     pi.setCustomsInfo(new CustomsInformation(kodePajak.getText(), pathDokumenPdf.getText())); 
                 }
                 
                 // Save changes to repositories
-                parcelRepository.saveAll(parcelRepository.findAll());
+                parcelRepository.saveAll(allParcels);
                 pengirimanRepository.update(pengirimanToEdit);
                 
                 this.newOrUpdatedShipment = pengirimanToEdit;            } else { // Mode Tambah Baru
@@ -213,9 +220,12 @@ public class AddShipmentController implements Initializable {
                 // Add selected parcels to shipment
                 for (Parcel parcel : selectedParcels) {
                     this.newOrUpdatedShipment.tambahParsel(parcel);
-                    parcel.setRegistered(true);
+                    allParcels.stream()
+                            .filter(p -> p.getId().equals(parcel.getId()))
+                            .findFirst()
+                            .ifPresent(p -> p.setRegistered(true));
                 }
-                parcelRepository.saveAll(parcelRepository.findAll());
+                parcelRepository.saveAll(allParcels);
             }
             
             closeWindow();
@@ -329,7 +339,6 @@ public class AddShipmentController implements Initializable {
         if (availableParcelComboBox != null) {
             List<Parcel> allParcels = parcelRepository.findAll();
             
-            // Filter out already selected parcels and registered parcels
             List<Parcel> availableParcels = allParcels.stream()
                 .filter(p -> !p.isRegistered() && !selectedParcels.contains(p))
                 .collect(Collectors.toList());
@@ -343,7 +352,8 @@ public class AddShipmentController implements Initializable {
         Parcel selectedParcel = availableParcelComboBox.getSelectionModel().getSelectedItem();
         if (selectedParcel != null) {
             selectedParcels.add(selectedParcel);
-            loadAvailableParcels(); // Refresh available parcels
+            selectedParcel.setRegistered(true);
+            loadAvailableParcels(); 
             availableParcelComboBox.getSelectionModel().clearSelection();
         } else {
             showAlert("Peringatan", "Silakan pilih parsel yang akan ditambahkan.");
