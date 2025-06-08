@@ -3,6 +3,7 @@ package com.labpro.analytics;
 import com.labpro.datastore.DataStoreFactory;
 import com.labpro.parsel.Parcel;
 import com.labpro.pengiriman.Pengiriman;
+import com.labpro.pengiriman.StatusPengiriman;
 import com.labpro.repository.ParcelRepository;
 import com.labpro.repository.PengirimanRepository;
 import javafx.scene.Node;
@@ -202,7 +203,7 @@ public class AnalyticsWidgetFactory {
         if (pengiriman.isEmpty()) return "0";
         
         long successful = pengiriman.stream()
-            .filter(p -> p.getStatus() != null && p.getStatus().name().equals("TERKIRIM"))
+            .filter(p -> p.getStatus() != null && p.getStatus() == StatusPengiriman.TIBA_DI_TUJUAN)
             .count();
         
         return String.format("%.1f", (successful * 100.0) / pengiriman.size());
