@@ -53,4 +53,31 @@
     "message" : "Pengiriman sedang dikirim oleh kurir."
   } ],
   "idCourier" : "C01"
+}, {
+  "idPengiriman" : "17493919166670",
+  "nomorResi" : "JTN-17493919166670",
+  "tujuan" : "US",
+  "tipe" : "DOMESTIK",
+  "status" : "MENUNGGU_KONFIRMASI",
+  "tanggalDibuat" : "2025-06-08T21:11:56.667587563",
+  "tanggalDiperbarui" : "2025-06-08T21:23:30.376164377",
+  "namaPengirim" : "JKWi",
+  "noTelpPengirim" : "0823412343253",
+  "namaPenerima" : "P Diddy",
+  "noTelpPenerima" : "4342543459797",
+  "daftarParsel" : [ {
+    "id" : "123",
+    "dimensiP" : 10,
+    "dimensiL" : 10,
+    "dimensiT" : 10,
+    "berat" : 100,
+    "jenis" : "Buku",
+    "registered" : true
+  } ],
+  "logStatus" : [ {
+    "timestamp" : "2025-06-08T21:11:56.667587563",
+    "status" : "MENUNGGU_KONFIRMASI",
+    "message" : "Pengiriman berhasil dibuat dan menunggu konfirmasi."
+  } ],
+  "idCourier" : "C02"
 } ]

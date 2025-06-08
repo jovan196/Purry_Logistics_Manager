@@ -5,7 +5,7 @@
   "dimensiT" : 10,
   "berat" : 100,
   "jenis" : "Buku",
-  "registered" : false
+  "registered" : true
 }, {
   "id" : "124",
   "dimensiP" : 88,
