@@ -15,9 +15,12 @@
 
     <Label text="Profile Page 🧍" style="-fx-font-size: 20px;"/>
 
-    <VBox spacing="10" alignment="CENTER">
+    <VBox spacing="10" alignment="CENTER" fx:id="photoBox">
         <ImageView fx:id="profileImageView" fitWidth="120" fitHeight="120" />
-        <Button text="Ganti Foto Profil" fx:id="changePhotoButton" onAction="#handleChangePhoto" style="-fx-background-color: #28a745; -fx-text-fill: white;"/>
+        <HBox spacing="10" alignment="CENTER">
+            <Button text="Ganti Foto Profil" fx:id="changePhotoButton" onAction="#handleChangePhoto" style="-fx-background-color: #28a745; -fx-text-fill: white;"/>
+            <Button text="Hapus Foto Profil" fx:id="deletePhotoButton" onAction="#handleDeletePhoto" style="-fx-background-color: #dc3545; -fx-text-fill: white;"/>
+        </HBox>
     </VBox>
 
     <HBox spacing="10" alignment="CENTER">

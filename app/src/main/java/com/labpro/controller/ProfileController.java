@@ -8,6 +8,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.image.Image;
 import javafx.stage.FileChooser;
 import javafx.scene.shape.Circle;
+import javafx.scene.layout.VBox;
 import com.labpro.repository.CourierRepository;
 import com.labpro.datastore.JSONDataStoreAdapter;
 import java.io.File;
@@ -19,11 +20,16 @@ public class ProfileController {
     @FXML private Label birthDateLabel;
     @FXML private ImageView profileImageView;
     @FXML private Button changePhotoButton;
+    @FXML private Button deletePhotoButton;
+    @FXML private VBox photoBox;
     private CourierRepository courierRepository;
+    private static final String DEFAULT_PHOTO_PATH = "/assets/DefaultProfile.png";
 
     @FXML
     public void initialize() {
-        if (SessionManager.getCurrentUser() instanceof UserCourier) {
+        boolean isCourier = SessionManager.getCurrentUser() instanceof UserCourier;
+        boolean isAdmin = SessionManager.isAdmin();
+        if (isCourier) {
             UserCourier userCourier = (UserCourier) SessionManager.getCurrentUser();
             Courier courier = userCourier.getCourier();
             nameLabel.setText(courier.getName());
@@ -40,15 +46,26 @@ public class ProfileController {
                 Circle clip = new Circle(radius, radius, radius);
                 profileImageView.setClip(clip);
             }
-            // Enable tombol ganti foto hanya untuk courier
+            // Tampilkan/hide tombol hapus foto sesuai status foto
+            if (deletePhotoButton != null) {
+                boolean isDefault = courier.getFotoProfilPath().equals(DEFAULT_PHOTO_PATH);
+                deletePhotoButton.setVisible(!isDefault);
+                deletePhotoButton.setManaged(!isDefault);
+            }
             if (changePhotoButton != null) {
                 changePhotoButton.setDisable(false);
+                changePhotoButton.setVisible(true);
+                changePhotoButton.setManaged(true);
             }
-        } else if (SessionManager.isAdmin()) {
+        } else if (isAdmin) {
             nameLabel.setText("ADMIN");
             genderLabel.setText("-");
             birthDateLabel.setText("-");
-            if (changePhotoButton != null) changePhotoButton.setDisable(true);
+            // Sembunyikan box foto dan tombol untuk admin
+            if (photoBox != null) {
+                photoBox.setVisible(false);
+                photoBox.setManaged(false);
+            }
         }
         courierRepository = new CourierRepository("data/courier.json", new JSONDataStoreAdapter());
     }
@@ -69,6 +86,29 @@ public class ProfileController {
     }
 
     @FXML
+    private void handleDeletePhoto() {
+        if (!(SessionManager.getCurrentUser() instanceof UserCourier)) return;
+        UserCourier userCourier = (UserCourier) SessionManager.getCurrentUser();
+        Courier courier = userCourier.getCourier();
+        courier.setFotoProfilPath(DEFAULT_PHOTO_PATH);
+        profileImageView.setImage(courier.getFotoProfil());
+        // Sembunyikan tombol hapus
+        if (deletePhotoButton != null) {
+            deletePhotoButton.setVisible(false);
+            deletePhotoButton.setManaged(false);
+        }
+        // Simpan ke repository
+        var allCouriers = courierRepository.findAll();
+        for (int i = 0; i < allCouriers.size(); i++) {
+            if (allCouriers.get(i).getId().equals(courier.getId())) {
+                allCouriers.set(i, courier);
+                break;
+            }
+        }
+        courierRepository.saveAll(allCouriers);
+    }
+
+    @FXML
     private void handleChangePhoto() {
         if (!(SessionManager.getCurrentUser() instanceof UserCourier)) return;
         UserCourier userCourier = (UserCourier) SessionManager.getCurrentUser();
@@ -83,6 +123,11 @@ public class ProfileController {
             String absolutePath = selectedFile.getAbsolutePath();
             courier.setFotoProfilPath(absolutePath);
             profileImageView.setImage(new Image("file:" + absolutePath));
+            // Tampilkan tombol hapus foto
+            if (deletePhotoButton != null) {
+                deletePhotoButton.setVisible(true);
+                deletePhotoButton.setManaged(true);
+            }
             // Simpan ke repository
             var allCouriers = courierRepository.findAll();
             for (int i = 0; i < allCouriers.size(); i++) {
