@@ -2,7 +2,7 @@
   "id" : "C01",
   "name" : "John Doe",
   "gender" : "MALE",
-  "fotoProfilPath" : "/assets/DefaultProfile.png",
+  "fotoProfilPath" : "/mnt/c/Users/MSI/Desktop/foto.jpg",
   "birthDate" : "1990-01-01"
 }, {
   "id" : "C02",

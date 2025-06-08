@@ -1,5 +1,6 @@
 package com.labpro.controller;
 
+import com.labpro.plugin.Plugin;
 import com.labpro.plugin.PluginManager;
 import com.labpro.settings.Settings;
 import com.labpro.settings.SettingsManager;
@@ -38,8 +39,8 @@ public class SettingsController {
         settingsManager = SettingsManager.getInstance();
         pluginManager = PluginManager.getInstance();
         
-        // Initialize data format combo box
-        dataFormatComboBox.setItems(FXCollections.observableArrayList("JSON", "XML"));
+        // Initialize data format combo box (hanya JSON)
+        dataFormatComboBox.setItems(FXCollections.observableArrayList("JSON"));
         
         // Initialize plugin table
         setupPluginTable();
@@ -84,8 +85,15 @@ public class SettingsController {
         // Load enabled plugins
         pluginInfoList.clear();
         for (String pluginPath : settings.getEnabledPlugins()) {
-            File file = new File(pluginPath);
-            pluginInfoList.add(new PluginInfo(file.getName(), pluginPath));
+            // Cari nama plugin dari PluginManager jika sudah ter-load, fallback ke nama file
+            String pluginName = new File(pluginPath).getName();
+            Plugin loaded = pluginManager.getLoadedPlugins().stream()
+                .filter(p -> p.getClass().getProtectionDomain().getCodeSource().getLocation().getPath().endsWith(pluginPath.replace("\\", "/")))
+                .findFirst().orElse(null);
+            if (loaded != null) {
+                pluginName = loaded.getName();
+            }
+            pluginInfoList.add(new PluginInfo(pluginName, pluginPath));
         }
     }
     
@@ -100,19 +108,21 @@ public class SettingsController {
         File selectedFile = fileChooser.showOpenDialog(addPluginButton.getScene().getWindow());
         if (selectedFile != null) {
             String pluginPath = selectedFile.getAbsolutePath();
-            
             // Check if plugin already added
             boolean alreadyExists = pluginInfoList.stream()
                     .anyMatch(info -> info.getPath().equals(pluginPath));
-                    
             if (alreadyExists) {
                 showStatus("Plugin already added!", true);
                 return;
             }
-            
             // Try to load the plugin to validate it
             if (pluginManager.loadPlugin(pluginPath)) {
-                pluginInfoList.add(new PluginInfo(selectedFile.getName(), pluginPath));
+                // Ambil nama plugin dari PluginManager
+                Plugin loaded = pluginManager.getLoadedPlugins().stream()
+                    .filter(p -> p.getClass().getProtectionDomain().getCodeSource().getLocation().getPath().endsWith(selectedFile.getName()))
+                    .findFirst().orElse(null);
+                String pluginName = loaded != null ? loaded.getName() : selectedFile.getName();
+                pluginInfoList.add(new PluginInfo(pluginName, pluginPath));
                 showStatus("Plugin added successfully!", false);
             } else {
                 showStatus("Failed to load plugin! Invalid JAR file.", true);
@@ -125,12 +135,16 @@ public class SettingsController {
         confirmation.setTitle("Remove Plugin");
         confirmation.setHeaderText("Remove Plugin");
         confirmation.setContentText("Are you sure you want to remove this plugin?");
-        
         Optional<ButtonType> result = confirmation.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
-            // Unload plugin if it's loaded
-            pluginManager.unloadPlugin(pluginInfo.getName());
-            
+            // Cari plugin berdasarkan nama plugin (bukan nama file)
+            Plugin pluginToRemove = pluginManager.getLoadedPlugins().stream()
+                .filter(p -> pluginInfo.getName().equals(p.getName()))
+                .findFirst()
+                .orElse(null);
+            if (pluginToRemove != null) {
+                pluginManager.unloadPlugin(pluginToRemove.getName());
+            }
             // Remove from list
             pluginInfoList.remove(pluginInfo);
             showStatus("Plugin removed successfully!", false);

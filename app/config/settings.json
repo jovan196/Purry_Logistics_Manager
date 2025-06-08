@@ -2,6 +2,5 @@
   "dataStoreFormat": "JSON",
   "enabledPlugins": [],
   "autoLoadPlugins": true,
-  "pluginDirectory": "plugins",
-  "java.configuration.updateBuildConfiguration": "interactive"
+  "pluginDirectory": "plugins"
 }
