@@ -2,7 +2,7 @@
   "id" : "C01",
   "name" : "John Doe",
   "gender" : "MALE",
-  "fotoProfilPath" : "/assets/DefaultProfile.png",
+  "fotoProfilPath" : "C:\\Users\\Jovan\\Documents\\Tubes_OOP\\if2010-tubes-2-2425-jtn\\app\\target\\classes\\assets\\Perry.png",
   "birthDate" : "1990-01-01"
 }, {
   "id" : "C02",

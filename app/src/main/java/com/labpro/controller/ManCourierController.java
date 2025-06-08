@@ -1,29 +1,40 @@
 package com.labpro.controller;
 
-import com.labpro.datastore.JSONDataStoreAdapter;
-import com.labpro.pengiriman.LogStatus;
-import com.labpro.pengiriman.Pengiriman;
-import com.labpro.pengiriman.StatusPengiriman;
-import com.labpro.repository.CourierRepository;
-import com.labpro.repository.PengirimanRepository;
-import com.labpro.courier.Courier;
-import com.labpro.courier.Gender;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.labpro.courier.Courier;
+import com.labpro.courier.Gender;
+import com.labpro.datastore.JSONDataStoreAdapter;
+import com.labpro.pengiriman.LogStatus;
+import com.labpro.pengiriman.Pengiriman;
+import com.labpro.pengiriman.StatusPengiriman;
+import com.labpro.repository.CourierRepository;
+import com.labpro.repository.PengirimanRepository;
+
 import javafx.beans.property.SimpleStringProperty;
-import javafx.fxml.FXML;
-import javafx.scene.control.*;
-import javafx.scene.image.*;
-import javafx.stage.FileChooser;
-import javafx.scene.shape.Circle;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
+import javafx.scene.shape.Circle;
+import javafx.stage.FileChooser;
 
 public class ManCourierController {
 
@@ -64,12 +75,16 @@ public class ManCourierController {
 
     private void addActionButtonToTable() {
         actionColumn.setCellFactory(param -> new TableCell<>() {
-            private final Button readButton = new Button("Read");
+            private final Button readButton = new Button("\uD83D\uDCC4"); // 📄 paper icon
             {
+                readButton.getStyleClass().add("read-button");
                 readButton.setOnAction(event -> {
                     Courier courier = getTableView().getItems().get(getIndex());
                     showCourierAlert(courier);
                 });
+                // Show 'Read' text on hover, paper icon otherwise
+                readButton.setOnMouseEntered(e -> readButton.setText("Read"));
+                readButton.setOnMouseExited(e -> readButton.setText("\uD83D\uDCC4"));
             }
             @Override
             protected void updateItem(Void item, boolean empty) {
